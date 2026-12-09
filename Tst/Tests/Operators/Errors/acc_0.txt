@@ -1,0 +1,42 @@
+=================================
+         Console output          
+=================================
+OUT: 
+OUT: []> v off
+OUT: verbose off
+OUT: 
+OUT: []> l tests.4ml
+OUT: (Failed) tests.4ml
+OUT: tests.4ml (8, 16): Syntax error - gcd got 1 arguments but needs 2
+OUT: tests.4ml (9, 16): Syntax error - gcd got 3 arguments but needs 2
+OUT: tests.4ml (10, 16): Syntax error - strLength got 2 arguments but needs 1
+OUT: tests.4ml (11, 16): Syntax error - strFind got 2 arguments but needs 3
+OUT: tests.4ml (12, 16): Syntax error - lstFind got 3 arguments but needs 4
+OUT: tests.4ml (13, 16): Syntax error - comprehension required in argument 1 of count
+OUT: tests.4ml (14, 16): Syntax error - count got 2 arguments but needs 1
+OUT: tests.4ml (15, 16): Syntax error - comprehension not allowed in argument 1 of sum
+OUT: tests.4ml (16, 16): Syntax error - comprehension required in argument 2 of sum
+OUT: tests.4ml (17, 16): Syntax error - comprehension not allowed in argument 1 of gcd
+OUT: tests.4ml (18, 16): Syntax error - comprehension not allowed in argument 2 of toList
+OUT: tests.4ml (19, 16): Syntax error - and got 1 arguments but needs 2
+OUT: tests.4ml (20, 16): Syntax error - not got 2 arguments but needs 1
+OUT: tests.4ml (21, 20): Argument 1 of function + is badly typed.
+OUT: tests.4ml (22, 16): Argument 1 of function strLength is badly typed.
+OUT: tests.4ml (23, 16): Argument 1 of function gcd is badly typed.
+OUT: tests.4ml (23, 16): Argument 2 of function gcd is badly typed.
+OUT: tests.4ml (24, 16): Argument 1 of function and is badly typed.
+OUT: tests.4ml (24, 16): Argument 2 of function and is badly typed.
+OUT: tests.4ml (25, 16): Argument 1 of function lstLength is badly typed.
+OUT: tests.4ml (26, 16): Argument 1 of function lstLength is badly typed.
+OUT: tests.4ml (27, 16): Argument 1 of function rflGetArity is badly typed.
+OUT: tests.4ml (28, 16): Argument 2 of function rflGetArgType is badly typed.
+OUT: tests.4ml (29, 16): The constructor noSuchFunction is undefined.
+OUT: tests.4ml (30, 18): This constraint is unsatisfiable.
+OUT: tests.4ml (31, 18): This constraint is unsatisfiable.
+OUT: tests.4ml (32, 16): Argument 2 of function strAfter is badly typed.
+OUT: tests.4ml (33, 16): Argument 2 of function strGetAt is badly typed.
+OUT: tests.4ml (0, 0): The install operation failed
+OUT: 
+OUT: []> x
+OUT: 
+EXIT: 0

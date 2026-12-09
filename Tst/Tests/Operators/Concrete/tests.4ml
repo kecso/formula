@@ -1,0 +1,133 @@
+// One rule per built-in operator, evaluated by the concrete (bottom-up) executer.
+// R(name, value) records the value of each expression.
+domain Ops
+{
+   N ::= new (Integer).
+   B ::= new (Boolean).
+   W ::= new (String).
+   L ::= new (Integer, any L + { NIL }).
+   P ::= new (lft: Integer, rt: String).
+   Val ::= Ops.Constant + L + P.
+   R ::= (String, Val).
+   IntOrStr ::= Integer + String.
+
+   // Arithmetic
+   R("add", x)      :- x = 7 + 5.
+   R("sub", x)      :- x = 7 - 5.
+   R("mul", x)      :- x = 7 * 5.
+   R("div", x)      :- x = 7 / 5.
+   R("div exact", x) :- x = 10 / 5.
+   R("mod", x)      :- x = 7 % 5.
+   R("mod neg", x)  :- x = -7 % 5.
+   R("neg", x)      :- N(y), y = 3, x = -y.
+   R("qtnt", x)     :- x = qtnt(7, 5).
+   R("qtnt neg", x) :- x = qtnt(-7, 5).
+   R("gcd", x)      :- x = gcd(12, 18).
+   R("gcd zero", x) :- x = gcd(0, 18).
+   R("lcm", x)      :- x = lcm(4, 10).
+   R("lcm zero", x) :- x = lcm(0, 10).
+   R("max", x)      :- x = max(23, 55).
+   R("max str", x)  :- x = max("a", "b").
+   R("max mixed", x) :- x = max(1, "a").
+   R("min", x)      :- x = min(23, 55).
+   R("min real", x) :- x = min(1/2, 1/3).
+   R("sign pos", x) :- x = sign(5).
+   R("sign neg", x) :- x = sign(-5).
+   R("sign zero", x) :- x = sign(0).
+   R("real", x)     :- x = 1.5 + 1/4.
+   R("toNatural", x) :- x = toNatural(-3).
+   R("toNatural pos", x) :- x = toNatural(3).
+   R("toNatural str", x) :- x = toNatural("abc").
+
+   // Booleans
+   R("and", x)      :- x = and(TRUE, FALSE).
+   R("or", x)       :- x = or(TRUE, FALSE).
+   R("not", x)      :- x = not(TRUE).
+   R("impl", x)     :- x = impl(TRUE, FALSE).
+   R("impl vac", x) :- x = impl(FALSE, FALSE).
+
+   // Aggregation over comprehensions
+   R("count", x)    :- x = count({ n | N(n) }).
+   R("count none", x) :- x = count({ n | N(n), n > 100 }).
+   R("sum", x)      :- x = sum(0, { n | N(n) }).
+   R("sum none", x) :- x = sum(-1, { n | N(n), n > 100 }).
+   R("prod", x)     :- x = prod(1, { n | N(n), n > 0 }).
+   R("maxAll", x)   :- x = maxAll(0, { n | N(n) }), x : Integer.
+   R("maxAll none", x) :- x = maxAll("none", { n | N(n), n > 100 }), x : IntOrStr.
+   R("minAll", x)   :- x = minAll(0, { n | N(n) }), x : Integer.
+   R("gcdAll", x)   :- x = gcdAll(0, { n | N(n), n > 3 }).
+   R("lcmAll", x)   :- x = lcmAll(1, { n | N(n), n > 0 }).
+   R("andAll", x)   :- x = andAll(TRUE, { b | B(b) }).
+   R("orAll", x)    :- x = orAll(FALSE, { b | B(b) }).
+   R("andAll none", x) :- x = andAll(TRUE, { b | B(b), N(100) }).
+
+   // Strings
+   R("strJoin", x)    :- x = strJoin("Foo", "Bar").
+   R("strReplace", x) :- x = strReplace("this is a test", " ", "_").
+   R("strLength", x)  :- x = strLength("hello").
+   R("strLength empty", x) :- x = strLength("").
+   R("strLower", x)   :- x = strLower("HeLLo").
+   R("strUpper", x)   :- x = strUpper("HeLLo").
+   R("strReverse", x) :- x = strReverse("hello").
+   R("strAfter", x)   :- x = strAfter("hello", 2).
+   R("strAfter far", x) :- x = strAfter("hello", 10).
+   R("strBefore", x)  :- x = strBefore("hello", 2).
+   R("strBefore far", x) :- x = strBefore("hello", 10).
+   R("strGetAt", x)   :- x = strGetAt("hello", 1).
+   R("strGetAt far", x) :- x = strGetAt("hello", 10).
+   R("strFind", x)    :- x = strFind("ll", "hello", -1).
+   R("strFind none", x) :- x = strFind("zz", "hello", -1).
+   R("isSubstring", x) :- x = isSubstring("ell", "hello").
+   R("isSubstring no", x) :- x = isSubstring("zz", "hello").
+   R("toString int", x) :- x = toString(42).
+   R("toString real", x) :- x = toString(1/3).
+   R("toString str", x) :- x = toString("s").
+   R("toString const", x) :- x = toString(TRUE).
+   R("toSymbol", x)   :- x = toSymbol("TRUE").
+   R("words", x)      :- x = count({ w | W(w), strLength(w) > 3 }).
+
+   // Lists
+   lst ::= (L + { NIL }).
+   lst(l) :- l = toList(#L, NIL, { n | N(n) }).
+   R("toList", l)      :- lst(l).
+   R("toList none", l) :- l = toList(#L, NIL, { n | N(n), n > 100 }).
+   R("lstLength", x)   :- lst(l), x = lstLength(#L, l).
+   R("lstLength nil", x) :- x = lstLength(#L, NIL).
+   R("lstReverse", x)  :- lst(l), x = lstReverse(#L, l).
+   R("lstGetAt", x)    :- lst(l), x = lstGetAt(#L, l, 1).
+   R("lstGetAt far", x) :- lst(l), x = lstGetAt(#L, l, 100).
+   R("lstFind", x)     :- lst(l), x = lstFind(#L, l, 4, -1).
+   R("lstFind none", x) :- lst(l), x = lstFind(#L, l, 100, -1).
+   R("lstFindAll", x)  :- x = lstFindAll(#L, L(1, L(2, L(1, NIL))), 1).
+   R("lstFindAllNot", x) :- x = lstFindAllNot(#L, L(1, L(2, L(1, NIL))), 1).
+   R("toOrdinal", x)   :- x = toOrdinal(4, -1, { n | N(n) }).
+   R("toOrdinal none", x) :- x = toOrdinal(100, -1, { n | N(n) }).
+
+   // Reflection
+   R("rflIsMember", x)    :- x = rflIsMember(3, #Integer).
+   R("rflIsMember no", x) :- x = rflIsMember("a", #Integer).
+   R("rflIsMember con", x) :- x = rflIsMember(P(1, "a"), #P).
+   R("rflIsSubtype", x)   :- x = rflIsSubtype(#Natural, #Integer).
+   R("rflIsSubtype no", x) :- x = rflIsSubtype(#Integer, #Natural).
+   R("rflGetArity", x)    :- x = rflGetArity(#P).
+   R("rflGetArgType", x)  :- x = rflGetArgType(#P, 1).
+
+   // Selectors, relations and type tests
+   R("select", x)     :- p is P, x = p.rt.
+   R("lt", TRUE)      :- 1 < 2.
+   R("le", TRUE)      :- 2 <= 2.
+   R("gt", TRUE)      :- "b" > "a".
+   R("ge", TRUE)      :- 3 >= 2.
+   R("neq", TRUE)     :- 1 != 2.
+   R("eq", TRUE)      :- 1 = 1.
+   R("isType", n)     :- N(n), n : PosInteger.
+   R("no", TRUE)      :- no N(100).
+}
+
+model Data of Ops
+{
+   N(-2). N(0). N(3). N(4). N(6). N(8).
+   B(TRUE). B(FALSE).
+   W("a"). W("word"). W("longer").
+   P(7, "seven").
+}

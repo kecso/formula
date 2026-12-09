@@ -1,0 +1,34 @@
+// Each rule misuses a built-in operator; the compiler must report every one of them.
+domain BadOps
+{
+   N ::= new (Integer).
+   L ::= new (Integer, any L + { NIL }).
+   R ::= (Integer + String + Boolean + L + { NIL }).
+
+   R(x) :- x = gcd(1).
+   R(x) :- x = gcd(1, 2, 3).
+   R(x) :- x = strLength("a", "b").
+   R(x) :- x = strFind("a", "b").
+   R(x) :- x = lstFind(#L, NIL, 1).
+   R(x) :- x = count(1).
+   R(x) :- x = count({ n | N(n) }, 2).
+   R(x) :- x = sum({ n | N(n) }, 0).
+   R(x) :- x = sum(0, 1).
+   R(x) :- x = gcd({ n | N(n) }, 2).
+   R(x) :- x = toList(#L, { n | N(n) }, NIL).
+   R(x) :- x = and(TRUE).
+   R(x) :- x = not(TRUE, FALSE).
+   R(x) :- x = "a" + 1.
+   R(x) :- x = strLength(5).
+   R(x) :- x = gcd("a", "b").
+   R(x) :- x = and(1, 2).
+   R(x) :- x = lstLength(#N, NIL).
+   R(x) :- x = lstLength(3, NIL).
+   R(x) :- x = rflGetArity(3).
+   R(x) :- x = rflGetArgType(#L, 5).
+   R(x) :- x = noSuchFunction(1).
+   R(x) :- x = 1 / 0.
+   R(x) :- x = 5 % 0.
+   R(x) :- x = strAfter("abc", -1).
+   R(x) :- x = strGetAt("abc", "x").
+}

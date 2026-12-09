@@ -1,0 +1,67 @@
+=================================
+         Console output          
+=================================
+OUT: 
+OUT: []> v off
+OUT: verbose off
+OUT: 
+OUT: []> w on
+OUT: wait on
+OUT: 
+OUT: []> l tests.4ml
+OUT: (Compiled) tests.4ml
+OUT: 
+OUT: []> sl arith 1 Arith.conforms
+OUT: Started solve task with Id 0.
+OUT: 
+OUT: []> ex 0 0 s
+OUT: A(7, 3)
+OUT: 
+OUT: 
+OUT: 
+OUT: []> sl minmax 1 MinMax.conforms
+OUT: Started solve task with Id 1.
+OUT: 
+OUT: []> ex 1 0 s
+OUT: A(2, 9)
+OUT: 
+OUT: 
+OUT: 
+OUT: []> sl reals 1 Reals.conforms
+OUT: Started solve task with Id 2.
+OUT: 
+OUT: []> ex 2 0 s
+OUT: A(3/2)
+OUT: 
+OUT: 
+OUT: 
+OUT: []> sl sorts 1 Sorts.conforms
+OUT: Started solve task with Id 3.
+OUT: 
+OUT: []> ex 3 0 s
+OUT: A(0, 1, -1, FALSE)
+OUT: 
+OUT: 
+OUT: 
+OUT: []> sl unsat 1 Unsat.conforms
+OUT: Started solve task with Id 4.
+OUT: 
+OUT: []> ex 4 0 s
+OUT: Model not solvable. Unsat core terms below.
+OUT: Conflicts: Unsat.ok
+OUT: 
+OUT: 
+OUT: []> ls tasks
+OUT: 
+OUT: All tasks
+OUT: Id | Kind | Status | Result
+OUT: ----|----|----|----
+OUT: 0 | Solve | Done | true
+OUT: 1 | Solve | Done | true
+OUT: 2 | Solve | Done | true
+OUT: 3 | Solve | Done | true
+OUT: 4 | Solve | Done | false
+OUT: 
+OUT: []> x
+OUT: 
+EXIT: 0

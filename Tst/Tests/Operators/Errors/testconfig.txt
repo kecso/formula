@@ -1,0 +1,4 @@
+arg: -v: off -l: "tests.4ml"
+arg: -x
+acc: .\
+dsc: Compiler errors for misused built-in operators

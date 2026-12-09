@@ -1,0 +1,5 @@
+arg: -v: off -w: on -l: "tests.4ml"
+arg: -qr: "Data Ops.conforms" -tr: "0 R(_, _)"
+arg: -x
+acc: .\
+dsc: Evaluates every built-in operator with the concrete executer

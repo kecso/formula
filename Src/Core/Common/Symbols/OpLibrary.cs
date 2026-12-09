@@ -8267,7 +8267,8 @@
                 }
                 else
                 {
-                    return new Term[] {index.MkDataWidenedType(args[3])};
+                    //// The result is either an element of the list or the default value.
+                    return new Term[] { MkListElementType(index, types, index.MkDataWidenedType(args[3])) };
                 }
             }
         }
@@ -8318,33 +8319,16 @@
                     return null;
                 }
 
-                if (types.Count == 1 && args[1].Groundness == Groundness.Ground)
+                //// The result is a list of positions (naturals) built with the list constructor and
+                //// ending with the terminator of the input list. Its type is within the type of the lists.
+                bool wasAdded;
+                Term type = index.MkDataWidenedType(args[1]);
+                foreach (var lt in types)
                 {
-                    var listSymb = ((UserSortSymb)types.GetSomeElement().Symbol).DataSymbol;
-                    var list = args[1];
-                    var listStack = new Stack<Term>();
-                    while (list.Symbol == listSymb)
-                    {
-                        if (Unifier.IsUnifiable(list.Args[0], args[2]))
-                        {
-                            listStack.Push(list.Args[0]);
-                        }
-                        list = list.Args[1];
-                    }
-
-                    bool wasAdded;
-                    var newList = list;
-                    while (listStack.Count > 0)
-                    {
-                        newList = index.MkApply(listSymb, new Term[] { listStack.Pop(), newList }, out wasAdded);
-                    }
-
-                    return new Term[] { newList };
+                    type = index.MkApply(index.TypeUnionSymbol, new Term[] { lt, type }, out wasAdded);
                 }
-                else
-                {
-                    return new Term[] {index.MkDataWidenedType(args[1])};
-                }
+
+                return new Term[] { type };
             }
         }
 
@@ -8470,8 +8454,26 @@
                     return null;
                 }
 
-                return new Term[] {index.MkDataWidenedType(args[2])};
+                //// The result is an element of the list, so its type is the element type of the list constructor(s).
+                return new Term[] { MkListElementType(index, types, null) };
             }
+        }
+
+        /// <summary>
+        /// Returns the union of the element types (first argument) of the list constructors in listTypes,
+        /// and of the type other if it is not null.
+        /// </summary>
+        private static Term MkListElementType(TermIndex index, Set<Term> listTypes, Term other)
+        {
+            bool wasAdded;
+            Term type = other;
+            foreach (var lt in listTypes)
+            {
+                var elemType = index.GetCanonicalTerm(((UserSortSymb)lt.Symbol).DataSymbol, 0);
+                type = type == null ? elemType : index.MkApply(index.TypeUnionSymbol, new Term[] { elemType, type }, out wasAdded);
+            }
+
+            return type;
         }
 
         private class LstGetAtDownwardApprox : GaloisApproxTable

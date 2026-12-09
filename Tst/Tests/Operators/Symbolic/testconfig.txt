@@ -1,0 +1,10 @@
+arg: -v: off -w: on -l: "tests.4ml"
+arg: -sl: "arith 1 Arith.conforms" -ex: "0 0 s"
+arg: -sl: "minmax 1 MinMax.conforms" -ex: "1 0 s"
+arg: -sl: "reals 1 Reals.conforms" -ex: "2 0 s"
+arg: -sl: "sorts 1 Sorts.conforms" -ex: "3 0 s"
+arg: -sl: "unsat 1 Unsat.conforms" -ex: "4 0 s"
+arg: -ls: tasks
+arg: -x
+acc: .\
+dsc: Solves partial models over each kind of symbolic value and operator

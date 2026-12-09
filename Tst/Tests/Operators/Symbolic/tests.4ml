@@ -1,0 +1,41 @@
+// Solver tests: each partial model has exactly one solution, so the extracted model is deterministic.
+
+domain Arith
+{
+  A ::= new (x: Integer, y: Integer).
+  ok :- A(x, y), x + y = 10, x - y = 4, x * y = 21, x > y, x >= 7, y < 4, y <= 3, x != y.
+  conforms ok.
+}
+partial model arith of Arith { A(x, y). }
+
+domain MinMax
+{
+  A ::= new (x: Integer, y: Integer).
+  ok :- A(x, y), max(x, y) = 9, min(x, y) = 2, x < y.
+  conforms ok.
+}
+partial model minmax of MinMax { A(x, y). }
+
+domain Reals
+{
+  A ::= new (r: Real).
+  ok :- A(r), 2 * r = 3.
+  conforms ok.
+}
+partial model reals of Reals { A(r). }
+
+domain Sorts
+{
+  A ::= new (n: Natural, p: PosInteger, m: NegInteger, b: Boolean).
+  ok :- A(n, p, m, b), n < 1, p < 2, m > -2, b != TRUE.
+  conforms ok.
+}
+partial model sorts of Sorts { A(n, p, m, b). }
+
+domain Unsat
+{
+  A ::= new (x: Integer).
+  ok :- A(x), x > 5, x < 3.
+  conforms ok.
+}
+partial model unsat of Unsat { A(x). }

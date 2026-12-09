@@ -98,7 +98,7 @@ compared after removing timings, dates and absolute paths.
 - **Coverage:** from `Src/Tests` run
   `dotnet test Tests.csproj -f net11.0 -p:Platform=<x64|ARM64> --settings coverage.runsettings --collect:"XPlat Code Coverage"`.
   The settings exclude the Antlr-generated parser. Measured 2026-12-09 on hand-written code:
-  54.3% of lines and 48.5% of branches (41.3% / 35.1% before the golden tests were enabled).
+  57.4% of lines and 51.6% of branches (41.3% / 35.1% before the golden tests were enabled).
   The target is 95-100% branch coverage; see the open tasks for what is left.
 
 ## Known issues and workarounds
@@ -138,6 +138,10 @@ On macOS the CLI starts an interactive prompt that reads keys directly and throw
 
 ### Defects found by the golden tests (not fixed)
 
+Fixed so far: the `truth` crash on `_` and malformed goals, 0-based span columns, and the result
+types of `lstGetAt`, `lstFind` and `lstFindAll` (they never returned a found element or position).
+Still open:
+
 - **`proof` on some transform results asserts.** After `apply closed = Complete(Path10)` on
   `Doc/Samples/graphs.4ml`, `proof <id> GraphOut.E(V(0), V(2))` fails
   `Contract.Assert(head.Symbol.IsDataConstructor)` in `ProofTree.MkRuleLocators_Unfold` (Debug builds
@@ -148,6 +152,25 @@ On macOS the CLI starts an interactive prompt that reads keys directly and throw
 - **Syntax errors in command arguments surface as a null reference.** `query Path10 V(` and
   `apply not a step` print `File access error - Object reference not set to an instance of an object`
   instead of a syntax error (an exception inside the Antlr parse of the command text).
+- **The solver can return a model that violates the constraints.** With two symbolic facts, e.g.
+  `ok :- A(p), B(q), p = q + 4, p + q = 12.` and `partial model pm of T { A(x). B(y). }`,
+  `solve pm 1 T.conforms` returns `A(7) B(4)` (the only solution is 8, 4). The same rule over one
+  fact `A(x, y)` is solved correctly. Not caused by the Z3 upgrade: the original master with
+  Z3 4.8.11 returns `A(9) B(4)`.
+- **Enumeration-typed symbolic values throw.** `A ::= new (c: { RED, GREEN, BLUE })` with a
+  constraint on `c` fails with `Z3Exception: Sorts Unn_1 and Enum_A_0_0 are incompatible`.
+- **Range-typed symbolic values throw.** `A ::= new (d: { 1..5 })` with `d > 4` fails with a
+  `NullReferenceException` in the solve task.
+- **String solutions are printed as raw Z3 expressions.** `A(s), s = "hello"` extracts as
+  `A((let ((a!1 (AppStr ...` instead of `A("hello")`.
+- **A failed solve task is only noticed by `extract`,** which rethrows the task's exception
+  unhandled instead of reporting it.
+- **Quoted switch values do not work on Unix.** `formula -l: "file.4ml"` loses the quotes (the shell
+  removes them and the option parser then rejects the dot); passing them escaped keeps them as part
+  of the file name. Scripts must pipe commands with `-noninteractive` instead.
+- **`x : Integer + String` in a rule body** is rejected with "The symbol Integer has multiple
+  definitions"; a named union type works.
+- **`toSymbol("TRUE")` returns the string unchanged** (it only converts constructor applications).
 - **`solve` without arguments starts a task** instead of printing the usage message.
 - **`extract <solve_id> <n> <name>` prints the solution but does not install a model** called
   `<name>`; `extract <apply_id> <name>` does install it.
@@ -155,10 +178,12 @@ On macOS the CLI starts an interactive prompt that reads keys directly and throw
 ## Open tasks
 
 - [ ] **Raise test coverage to 95-100% of branches.** Done so far: concrete execution (query,
-      truth, proof, apply, extract) and most CLI commands through golden tests. Next: one model
-      per built-in operator (`OpLibrary.cs`, 15% of branches), Z3 embeddings for strings, reals and
-      ranges, printing / builder / API round trips, C# code generation, then per-file branch
-      fill-in. Decide first what to do with code that nothing calls (e.g. `ShapeTrie.cs`,
+      truth, proof, apply, extract), most CLI commands, every built-in operator on concrete
+      values (`Tst/Tests/Operators`), operator misuse errors, and the solver on integers, naturals,
+      reals and booleans. Next: the remaining branches of `OpLibrary.cs` (53%; mostly the type
+      approximations and the symbolic evaluators), Z3 embeddings for strings, enumerations and
+      ranges (blocked by the defects above), printing / builder / API round trips, C# code
+      generation, then per-file branch fill-in. Decide first what to do with code that nothing calls (e.g. `ShapeTrie.cs`,
       `LiftedRational.cs`, `ByteMap.cs`, `PartiallyOrderedCollection.cs`, the old GPPG parser in
       `ShiftReduceParserCode.cs` / `Parser.cs`, `OldPrinter.cs`): delete it or exclude it.
 - [ ] **Rule linter vs. legacy models.** The linter error "variable with no binding type" rejects

@@ -90,7 +90,7 @@ namespace Tests
 
         /// <summary>
         /// Removes everything that legitimately differs between machines and runs:
-        /// line endings, trailing blanks, absolute paths, timings, the location of Core.dll and the date / duration columns of the task table.
+        /// line endings, trailing blanks, absolute paths, timings, the location of Core.dll, the folder tree of loaded programs and the date / duration columns of the task table.
         /// </summary>
         private static string Normalize(string text, string dir)
         {
@@ -98,7 +98,7 @@ namespace Tests
             text = text.Replace(dir.Replace('\\', '/') + "/", "").Replace(dir + Path.DirectorySeparatorChar, "");
 
             var lines = new List<string>();
-            bool inTaskTable = false;
+            bool inTaskTable = false, inFileTree = false;
             foreach (var raw in text.Split('\n'))
             {
                 var line = raw.TrimEnd();
@@ -116,6 +116,27 @@ namespace Tests
                 else if (line.Length == 0)
                 {
                     inTaskTable = false;
+                }
+
+                if (line == "Programs in file root")
+                {
+                    inFileTree = true;
+                }
+                else if (line.Length == 0)
+                {
+                    inFileTree = false;
+                }
+                else if (inFileTree)
+                {
+                    //// The tree shows the absolute location of the loaded files. Keep only the
+                    //// folders that hold files and the files themselves, without indentation.
+                    var entry = line.TrimStart();
+                    if (entry.StartsWith("+--") && !entry.EndsWith("file(s)]"))
+                    {
+                        continue;
+                    }
+
+                    line = " " + entry;
                 }
 
                 if (inTaskTable)

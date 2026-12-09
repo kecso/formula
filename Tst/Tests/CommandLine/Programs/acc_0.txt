@@ -13,7 +13,6 @@ OUT:
 OUT: Environment variables
 OUT: 
 OUT: Programs in file root
-OUT:  +-- /
 OUT: 
 OUT: Programs in env root
 OUT:  +-- /
@@ -29,7 +28,6 @@ OUT:
 OUT: []> ls progs
 OUT: 
 OUT: Programs in file root
-OUT:  +-- /
 OUT: 
 OUT: Programs in env root
 OUT:  +-- /
@@ -60,16 +58,8 @@ OUT:
 OUT: []> ls progs
 OUT: 
 OUT: Programs in file root
-OUT:  +-- /
-OUT:   +-- Users
-OUT:    +-- tamas
-OUT:     +-- Work
-OUT:      +-- formula
-OUT:       +-- Tst
-OUT:        +-- Tests
-OUT:         +-- CommandLine
-OUT:          +-- Programs [1 file(s)]
-OUT:          | tests.4ml
+OUT:  +-- Programs [1 file(s)]
+OUT:  | tests.4ml
 OUT: 
 OUT: Programs in env root
 OUT:  +-- /
@@ -952,16 +942,8 @@ OUT:
 OUT: []> ls progs
 OUT: 
 OUT: Programs in file root
-OUT:  +-- /
-OUT:   +-- Users
-OUT:    +-- tamas
-OUT:     +-- Work
-OUT:      +-- formula
-OUT:       +-- Tst
-OUT:        +-- Tests
-OUT:         +-- CommandLine
-OUT:          +-- Programs [1 file(s)]
-OUT:          | tests.4ml
+OUT:  +-- Programs [1 file(s)]
+OUT:  | tests.4ml
 OUT: 
 OUT: Programs in env root
 OUT:  +-- /
@@ -984,7 +966,6 @@ OUT:
 OUT: []> ls progs
 OUT: 
 OUT: Programs in file root
-OUT:  +-- /
 OUT: 
 OUT: Programs in env root
 OUT:  +-- /

@@ -202,7 +202,8 @@ namespace Tests
         [MemberData(nameof(Cases))]
         public void TestAcceptedOutput(string testCase)
         {
-            var dir = Path.Combine(TstRoot, testCase);
+            //// GetFullPath makes the separators uniform (the case name uses '/'), so that paths in the output can be removed.
+            var dir = Path.GetFullPath(Path.Combine(TstRoot, testCase));
             var accFile = Path.Combine(dir, "acc_0.txt");
             var actual = RunSession(dir, ReadSwitches(Path.Combine(dir, "testconfig.txt")));
             if (Environment.GetEnvironmentVariable("FORMULA_UPDATE_ACCEPTED") == "1")

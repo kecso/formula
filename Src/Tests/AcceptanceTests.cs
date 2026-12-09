@@ -96,6 +96,8 @@ namespace Tests
         {
             text = text.Replace("\r\n", "\n");
             text = text.Replace(dir.Replace('\\', '/') + "/", "").Replace(dir + Path.DirectorySeparatorChar, "");
+            //// Inside a printed string literal the backslashes of a Windows path are escaped.
+            text = text.Replace(dir.Replace("\\", "\\\\") + "\\\\", "");
 
             //// On Linux and macOS extract re-installs the source program under the env:// scheme; on Windows it stays a file.
             foreach (var file in Directory.EnumerateFiles(dir, "*.4ml"))

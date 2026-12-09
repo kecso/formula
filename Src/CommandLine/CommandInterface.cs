@@ -711,6 +711,10 @@ namespace Microsoft.Formula.CommandLine
                 sink.WriteMessageLine(string.Format("Task {0} is still running.", cmdParts[0]), SeverityKind.Warning);
                 return;
             }
+            else if (IsFailedTask(task, cmdParts[0]))
+            {
+                return;
+            }
 
             if (kind == TaskKind.Query)
             {
@@ -806,6 +810,10 @@ namespace Microsoft.Formula.CommandLine
             else if (!task.IsCompleted)
             {
                 sink.WriteMessageLine(string.Format("Task {0} is still running.", cmdParts[0]), SeverityKind.Warning);
+                return;
+            }
+            else if (IsFailedTask(task, cmdParts[0]))
+            {
                 return;
             }
 
@@ -932,6 +940,10 @@ namespace Microsoft.Formula.CommandLine
             else if (!task.IsCompleted)
             {
                 sink.WriteMessageLine(string.Format("Task {0} is still running.", cmdParts[0]), SeverityKind.Warning);
+                return;
+            }
+            else if (IsFailedTask(task, cmdParts[0]))
+            {
                 return;
             }
 
@@ -1337,12 +1349,29 @@ namespace Microsoft.Formula.CommandLine
                 {
                     var id = taskManager.StartTask(task, new ExecuterStatistics(null), solveCancel);
                     sink.WriteMessageLine(string.Format("Started solve task with Id {0}.", id), SeverityKind.Info);
+                    //// With "wait on" the task has already run; report a failure right away.
+                    IsFailedTask(task, id.ToString());
                 }
                 else
                 {
                     sink.WriteMessageLine("Failed to start solved task.", SeverityKind.Warning);
                 }
             }
+        }
+
+        /// <summary>
+        /// A task that threw an exception has no result. Reports the failure instead of rethrowing it.
+        /// </summary>
+        private bool IsFailedTask(System.Threading.Tasks.Task task, string taskId)
+        {
+            if (!task.IsFaulted && !task.IsCanceled)
+            {
+                return false;
+            }
+
+            var msg = task.IsCanceled ? "The task was cancelled" : task.Exception.GetBaseException().Message;
+            sink.WriteMessageLine(string.Format("Task {0} failed: {1}", taskId, msg), SeverityKind.Error);
+            return true;
         }
 
         private string DefaultSolve()
@@ -1369,7 +1398,12 @@ namespace Microsoft.Formula.CommandLine
             }
 
             Model selected;
-            if (models.Count() == 1)
+            if (models.Count == 0)
+            {
+                //// Nothing to choose from; the caller prints the usage message.
+                return string.Empty;
+            }
+            else if (models.Count() == 1)
             {
                 selected = models[0];
             } else

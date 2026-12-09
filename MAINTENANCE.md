@@ -136,49 +136,47 @@ Unsat-core output may differ slightly from older releases.
 On macOS the CLI starts an interactive prompt that reads keys directly and throws
 `InvalidOperationException` when input is piped. Use `-noninteractive` for scripted runs.
 
-### Defects found by the golden tests (not fixed)
+### Defects found by the golden tests
 
-Fixed so far: the `truth` crash on `_` and malformed goals, 0-based span columns, and the result
-types of `lstGetAt`, `lstFind` and `lstFindAll` (they never returned a found element or position).
+Fixed (each has a golden case, mostly `Tst/Tests/Solving/Values` and `Tst/Tests/Transforms/Graphs`):
+
+- **Wrong solver answers when a rule joins symbolic facts.** `ok :- A(p), B(q), p = q + 4, p + q = 12.`
+  over `{ A(x). B(y). }` returned `A(7) B(4)` (`A(9) B(4)` on the original master with Z3 4.8.11).
+  When the rule was triggered by `B`, `p` was bound to `y + 4` before `A(p)` met the fact `A(x)`, and
+  `CoreRule.Propagate` dropped the equality `x = y + 4`. This fix is also on its own branch off the
+  upstream master, `fix-solver-lost-equality`, so it can be sent upstream by itself.
+- **Enumeration, range and string typed symbolic values.** Equalities and disequalities between values
+  with different Z3 encodings are coerced (`TypeEmbedder.MkEquality`), arithmetic unboxes range and
+  union values and adds the range bounds, and solutions are decoded into FORMULA terms instead of
+  being printed as Z3 expressions. Unconstrained values print the default member of their type.
+- **A failed task** is reported (`Task N failed: ...`, status `Failed` in `ls tasks`) by `solve`,
+  `extract`, `truth` and `proof` instead of rethrowing its exception.
+- **`proof` on a relabeled transform output** no longer fails the assert in `ProofTree`.
+- **Syntax errors in command arguments** (`query M V(`) are reported as syntax errors with a position.
+- **Quoted switch values on Unix** (`formula -l: "file.4ml" -ap: "out = Add(11, M)"`) work: the option
+  parser puts back the quotes the shell removed.
+- **`extract <apply_id>` on Linux and macOS** no longer registers a second copy of the source program
+  under `env://`: an absolute Unix path in a module reference is now a file name.
+- A prompt for a choice (`proof`, `solve` without arguments) stops at the end of piped input
+  instead of looping forever; `solve` without arguments and without a partial model prints the usage.
+- Earlier: the `truth` crash on `_` and malformed goals, 0-based span columns, and the result types of
+  `lstGetAt`, `lstFind` and `lstFindAll`.
+
+Not a defect after all: `truth <apply_id> GraphOut.V(11)` does list a term made from a transform
+parameter (could not be reproduced), and `solve` without arguments deliberately solves the only
+partial model, or asks which one.
+
 Still open:
 
-- **`proof` on some transform results asserts.** After `apply closed = Complete(Path10)` on
-  `Doc/Samples/graphs.4ml`, `proof <id> GraphOut.E(V(0), V(2))` fails
-  `Contract.Assert(head.Symbol.IsDataConstructor)` in `ProofTree.MkRuleLocators_Unfold` (Debug builds
-  abort; Release builds skip the assert). `proof <id> GraphOut.V(0)` works.
-- **`truth` with a ground goal misses a term created from a transform parameter.** After
-  `apply added = Add(11, Path10)`, `truth <id> GraphOut.V(_)` lists `GraphOut.V(11)` but
-  `truth <id> GraphOut.V(11)` lists nothing.
-- **Syntax errors in command arguments surface as a null reference.** `query Path10 V(` and
-  `apply not a step` print `File access error - Object reference not set to an instance of an object`
-  instead of a syntax error (an exception inside the Antlr parse of the command text).
-- **The solver can return a model that violates the constraints.** With two symbolic facts, e.g.
-  `ok :- A(p), B(q), p = q + 4, p + q = 12.` and `partial model pm of T { A(x). B(y). }`,
-  `solve pm 1 T.conforms` returns `A(7) B(4)` (the only solution is 8, 4). The same rule over one
-  fact `A(x, y)` is solved correctly. Not caused by the Z3 upgrade: the original master with
-  Z3 4.8.11 returns `A(9) B(4)`.
-- **Enumeration-typed symbolic values throw.** `A ::= new (c: { RED, GREEN, BLUE })` with a
-  constraint on `c` fails with `Z3Exception: Sorts Unn_1 and Enum_A_0_0 are incompatible`.
-- **Range-typed symbolic values throw.** `A ::= new (d: { 1..5 })` with `d > 4` fails with a
-  `NullReferenceException` in the solve task.
-- **String solutions are printed as raw Z3 expressions.** `A(s), s = "hello"` extracts as
-  `A((let ((a!1 (AppStr ...` instead of `A("hello")`.
-- **A failed solve task is only noticed by `extract`,** which rethrows the task's exception
-  unhandled instead of reporting it.
-- **Quoted switch values do not work on Unix.** `formula -l: "file.4ml"` loses the quotes (the shell
-  removes them and the option parser then rejects the dot); passing them escaped keeps them as part
-  of the file name. Scripts must pipe commands with `-noninteractive` instead.
+- **String (and list) operators have no symbolic encoding.** `A(s), strJoin(s, "a") = "ba"` makes the
+  solve task fail with `Object reference not set to an instance of an object`; it should be rejected
+  with a message that names the operator.
+- **`extract <solve_id> <n> <name>` prints the solution but does not install a model** called
+  `<name>`; `extract <apply_id> <name>` does. The code that built the model is disabled
+  (`#if SOLVER` in `CommandInterface.DoExtract`) and relies on solver output that is no longer kept.
 - **`x : Integer + String` in a rule body** is rejected with "The symbol Integer has multiple
   definitions"; a named union type works.
 - **`toSymbol("TRUE")` returns the string unchanged** (it only converts constructor applications).
-- **`extract` recompiles the source program on Linux and macOS.** The first `extract <apply_id> <name>`
-  reports `(Compiled) tests.4ml` there but `(Cached) tests.4ml` on Windows, and afterwards the source
-  program is known as `env://tests.4ml` instead of by its file path (visible in `proof` and `det`
-  output). The program is apparently not recognised as already installed (path or URI comparison).
-  The golden tests treat both forms the same.
-- **`solve` without arguments starts a task** instead of printing the usage message.
-- **`extract <solve_id> <n> <name>` prints the solution but does not install a model** called
-  `<name>`; `extract <apply_id> <name>` does install it.
 
 ## Open tasks
 
@@ -187,7 +185,7 @@ Still open:
       values (`Tst/Tests/Operators`), operator misuse errors, and the solver on integers, naturals,
       reals and booleans. Next: the remaining branches of `OpLibrary.cs` (53%; mostly the type
       approximations and the symbolic evaluators), Z3 embeddings for strings, enumerations and
-      ranges (blocked by the defects above), printing / builder / API round trips, C# code
+      ranges (basic cases are in `Tst/Tests/Solving/Values`), printing / builder / API round trips, C# code
       generation, then per-file branch fill-in. Decide first what to do with code that nothing calls (e.g. `ShapeTrie.cs`,
       `LiftedRational.cs`, `ByteMap.cs`, `PartiallyOrderedCollection.cs`, the old GPPG parser in
       `ShiftReduceParserCode.cs` / `Parser.cs`, `OldPrinter.cs`): delete it or exclude it.
@@ -195,7 +193,7 @@ Still open:
       rules such as `q14 :- x.lft = Tree(...)` that the original FORMULA type-checked. Because of it
       `Tst/Tests/TypeSystem/UnificationSat` no longer compiles (skipped), and in `UnificationUnsat`
       and `InterpretedUnsat` it replaces the original type errors. Decide whether that is intended.
-- [ ] **Fix the defects listed under "Defects found by the golden tests".**
+- [ ] **Fix the defects still open under "Defects found by the golden tests".**
 - [ ] **Report the Z3 `ConstructorList` finalizer bug upstream** (see above).
 - [ ] **Dispose Z3 contexts deterministically.** `Solver.Dispose()` is never called; results keep
       their solver alive for `extract`. Disposing when a task or result is discarded would free

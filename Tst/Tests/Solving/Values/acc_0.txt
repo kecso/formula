@@ -1,0 +1,96 @@
+=================================
+         Console output          
+=================================
+OUT: 
+OUT: []> v off
+OUT: verbose off
+OUT: 
+OUT: []> w on
+OUT: wait on
+OUT: 
+OUT: []> l tests.4ml
+OUT: (Compiled) tests.4ml
+OUT: 
+OUT: []> sl join 1 Join.conforms
+OUT: Started solve task with Id 0.
+OUT: 
+OUT: []> ex 0 0 s
+OUT: A(8)
+OUT: B(4)
+OUT: 
+OUT: 
+OUT: 
+OUT: []> sl joinSame 1 JoinSame.conforms
+OUT: Started solve task with Id 1.
+OUT: 
+OUT: []> ex 1 0 s
+OUT: A(1, 8)
+OUT: A(2, 4)
+OUT: 
+OUT: 
+OUT: 
+OUT: []> sl enums 1 Enums.conforms
+OUT: Started solve task with Id 2.
+OUT: 
+OUT: []> ex 2 0 s
+OUT: A(GREEN)
+OUT: B(BLUE)
+OUT: 
+OUT: 
+OUT: 
+OUT: []> sl ranges 1 Ranges.conforms
+OUT: Started solve task with Id 3.
+OUT: 
+OUT: []> ex 3 0 s
+OUT: A(5, 9)
+OUT: 
+OUT: 
+OUT: 
+OUT: []> sl rangeUnsat 1 RangeUnsat.conforms
+OUT: Started solve task with Id 4.
+OUT: 
+OUT: []> ex 4 0 s
+OUT: Model not solvable. Unsat core terms below.
+OUT: Conflicts: RangeUnsat.ok
+OUT: 
+OUT: 
+OUT: []> sl strings 1 Strings.conforms
+OUT: Started solve task with Id 5.
+OUT: 
+OUT: []> ex 5 0 s
+OUT: A("hello", 5)
+OUT: 
+OUT: 
+OUT: 
+OUT: []> sl free 1 Free.conforms
+OUT: Started solve task with Id 6.
+OUT: 
+OUT: []> ex 6 0 s
+OUT: A(BLUE, 2, "", 0, 0, 0)
+OUT: 
+OUT: 
+OUT: 
+OUT: []> sl unsupported 1 Unsupported.conforms
+OUT: Started solve task with Id 7.
+OUT: Task 7 failed: Object reference not set to an instance of an object.
+OUT: 
+OUT: []> ex 7 0 s
+OUT: Task 7 failed: Object reference not set to an instance of an object.
+OUT: 
+OUT: []> ls tasks
+OUT: 
+OUT: All tasks
+OUT: Id | Kind | Status | Result
+OUT: ----|----|----|----
+OUT: 0 | Solve | Done | true
+OUT: 1 | Solve | Done | true
+OUT: 2 | Solve | Done | true
+OUT: 3 | Solve | Done | true
+OUT: 4 | Solve | Done | false
+OUT: 5 | Solve | Done | true
+OUT: 6 | Solve | Done | true
+OUT: 7 | Solve | Failed | ?
+OUT: 
+OUT: []> x
+OUT: 
+EXIT: 0

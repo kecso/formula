@@ -2,11 +2,11 @@ arg: -v: off -w: on -l: "tests.4ml"
 arg: -ap: "added = Add(11, Path10)" -ls: tasks
 arg: -tr: "0 GraphOut.V(0)" -tr: "0 GraphOut.V(_)" -tr: "0 GraphOut.V(12)" -tr: 0
 arg: -ex: "0 added" -qr: "added DAGs.conforms" -qr: "added V(11)" -qr: "added V(12)"
-arg: -ap: "closed = Complete(Path10)" -tr: "4 GraphOut.E(V(0), _)" -pr: "4 GraphOut.V(0)"
+arg: -ap: "closed = Complete(Path10)" -tr: "4 GraphOut.E(V(0), _)" -pr: "4 GraphOut.V(0)" -pr: "4 GraphOut.E(V(0), V(2))"
 arg: -ap: "cut = Del(5, Path10)" -tr: "5 GraphOut.E(_, _)"
 arg: -ap: "ugly = UglyCopy(LittleCycle)" -ex: "6 ugly" -qr: "ugly DAGs.conforms"
 arg: -ap: "pretty = PrettyCopy(LittleCycle)" -ex: "8 pretty" -dt: pretty
-arg: -ap: "bad = NoSuchTransform(Path10)" -ap: "bad = Add(Path10)" -ap: "x = Path10(1)"
+arg: -ap: "bad = NoSuchTransform(Path10)" -ap: "bad = Add(Path10)" -ap: "x = Path10(1)" -ap: "not a step" -qr: "Path10 V(" -sl
 arg: -ex: "99 nothing" -ex: "x y" -ex -tr: "99 _" -tr: "x" -tr -pr: "99 _" -pr
 arg: -ls: tasks -st: 0 -st: 4 -tul: 0 -tul: 77 -tul: "*" -ls: tasks
 arg: -x

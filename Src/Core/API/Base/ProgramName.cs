@@ -65,7 +65,17 @@
         {
             Contract.Requires(uriString != null && relativeToProgram != null);
             workingUri = new Uri(string.Format("{0}/", Environment.CurrentDirectory), UriKind.Absolute);
-            Uri = new Uri(relativeToProgram.Uri, uriString);
+            if (System.IO.Path.DirectorySeparatorChar == '/' && uriString.StartsWith("/"))
+            {
+                //// An absolute Unix path names a file, whatever the scheme of the referring program is.
+                //// (Resolved against env://x.4ml it would become env:///path, a second copy of the program;
+                //// a Windows path such as C:\dir\file.4ml is already recognized as absolute.)
+                Uri = new Uri(uriString, UriKind.Absolute);
+            }
+            else
+            {
+                Uri = new Uri(relativeToProgram.Uri, uriString);
+            }
 
             if (!Uri.AbsoluteUri.StartsWith(fileScheme.AbsoluteUri) &&
                 !Uri.AbsoluteUri.StartsWith(envScheme.AbsoluteUri))

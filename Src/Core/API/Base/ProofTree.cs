@@ -349,8 +349,10 @@
         {
             if (head.Symbol == head.Owner.SymbolTable.GetOpSymbol(ReservedOpKind.Relabel))
             {
+                //// Only the relabeled term is visited; a relabel is not a data constructor.
                 nodeStack.Push(nodeStack.Peek());
                 yield return head.Args[2];
+                yield break;
             }
             else if (
                 head2Bindings.ContainsKey(head) ||

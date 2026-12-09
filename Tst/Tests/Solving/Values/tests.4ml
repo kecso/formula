@@ -1,0 +1,75 @@
+// Solutions over each kind of symbolic value, and rules that join several symbolic facts.
+
+domain Join
+{
+  A ::= new (v: Integer).
+  B ::= new (v: Integer).
+  // Only p = 8, q = 4. When the rule is triggered by B, p is bound to q + 4 before A(p) is matched.
+  ok :- A(p), B(q), p = q + 4, p + q = 12.
+  conforms ok.
+}
+partial model join of Join { A(x). B(y). }
+
+domain JoinSame
+{
+  A ::= new (id: Integer, v: Integer).
+  // Only x = 8, y = 4.
+  ok :- A(1, x), A(2, y), x = 2 * y, x + y = 12.
+  conforms ok.
+}
+partial model joinSame of JoinSame { A(1, x). A(2, y). }
+
+domain Enums
+{
+  Color ::= { RED, GREEN, BLUE }.
+  A ::= new (c: Color).
+  B ::= new (c: Color).
+  ok :- A(c), c = GREEN, B(d), d != RED, d != GREEN.
+  conforms ok.
+}
+partial model enums of Enums { A(c). B(d). }
+
+domain Ranges
+{
+  A ::= new (d: { 1..5 }, e: { 3..9 }).
+  // The upper bounds are the only solution.
+  ok :- A(d, e), d + e = 14.
+  conforms ok.
+}
+partial model ranges of Ranges { A(d, e). }
+
+domain RangeUnsat
+{
+  A ::= new (d: { 1..5 }, e: { 1..5 }).
+  // Within the ranges d would have to be 6.
+  ok :- A(d, e), d > e, e > 4.
+  conforms ok.
+}
+partial model rangeUnsat of RangeUnsat { A(d, e). }
+
+domain Strings
+{
+  A ::= new (s: String, t: String + Integer).
+  ok :- A(s, t), s = "hello", t = 5.
+  conforms ok.
+}
+partial model strings of Strings { A(s, t). }
+
+domain Free
+{
+  Color ::= { RED, GREEN, BLUE }.
+  A ::= new (c: Color, d: { 2..4 }, s: String, i: Integer, n: Natural, r: Real).
+  // Nothing constrains the values: each gets the default member of its type.
+  ok :- A(c, d, s, i, n, r).
+  conforms ok.
+}
+partial model free of Free { A(c, d, s, i, n, r). }
+
+domain Unsupported
+{
+  A ::= new (s: String).
+  // String operators have no symbolic encoding; the task fails and says so.
+  ok :- A(s), strJoin(s, "a") = "ba".
+  conforms ok.
+}
+partial model unsupported of Unsupported { A(s). }

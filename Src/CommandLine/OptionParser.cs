@@ -161,6 +161,34 @@
                             out int errPos,
                             out string cmdStr)
         {
+            if (!OperatingSystem.IsWindows())
+            {
+                //// Outside Windows there is no raw command line: the shell has already split it into
+                //// arguments and removed the quotes. Put the quotes back around values that need them,
+                //// e.g. formula -ap: "out = Add(11, M)" arrives as [-ap:] [out = Add(11, M)].
+                var sb = new System.Text.StringBuilder();
+                var args = Environment.GetCommandLineArgs();
+                for (int k = 1; k < args.Length; ++k)
+                {
+                    var a = args[k];
+                    //// Switches (-l:), flags (-x), barewords and integers are passed as they are.
+                    var needsQuotes = !a.Contains("\"") &&
+                                      !System.Text.RegularExpressions.Regex.IsMatch(a, @"^(-{1,2}[A-Za-z]+:?|[A-Za-z_][A-Za-z0-9_]*|-?[0-9]+)$");
+                    sb.Append(sb.Length == 0 ? string.Empty : " ");
+                    sb.Append(needsQuotes ? "\"" + a + "\"" : a);
+                }
+
+                cmdStr = sb.ToString().Trim();
+                if (cmdStr.Length == 0)
+                {
+                    errPos = 0;
+                    options = new Options();
+                    return true;
+                }
+
+                return Parse(cmdStr, out options, out errPos);
+            }
+
             var cmdLine = Environment.CommandLine.Trim();
             var exeName = Environment.GetCommandLineArgs()[0].Trim();
 

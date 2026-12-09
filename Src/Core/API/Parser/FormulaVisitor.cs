@@ -189,6 +189,46 @@
             return result;
         }
 
+        /// <summary>
+        /// Turns the syntax errors of the lexer and the parser into flags.
+        /// </summary>
+        private class SyntaxErrorCollector : IAntlrErrorListener<IToken>, IAntlrErrorListener<int>
+        {
+            private ParseResult result;
+
+            public int Count
+            {
+                get;
+                private set;
+            }
+
+            public SyntaxErrorCollector(ParseResult result)
+            {
+                this.result = result;
+            }
+
+            public void SyntaxError(System.IO.TextWriter output, IRecognizer recognizer, IToken offendingSymbol, int line, int charPositionInLine, string msg, RecognitionException e)
+            {
+                Add(line, charPositionInLine, msg);
+            }
+
+            public void SyntaxError(System.IO.TextWriter output, IRecognizer recognizer, int offendingSymbol, int line, int charPositionInLine, string msg, RecognitionException e)
+            {
+                Add(line, charPositionInLine, msg);
+            }
+
+            private void Add(int line, int charPositionInLine, string msg)
+            {
+                ++Count;
+                result.AddFlag(new Flag(
+                    SeverityKind.Error,
+                    new Span(line, charPositionInLine + 1, line, charPositionInLine + 1, result.Program.Node.Name),
+                    Constants.BadSyntax.ToString(msg),
+                    Constants.BadSyntax.Code,
+                    result.Program.Node.Name));
+            }
+        }
+
         internal bool ParseText(ProgramName name, string programText, Span location, System.Threading.CancellationToken ctok, out ParseResult pr)
         {
             parseResult = new ParseResult(new Program(name));
@@ -205,11 +245,22 @@
                 FormulaLexer lexer = new FormulaLexer(charStream);
                 CommonTokenStream tokens = new CommonTokenStream(lexer);
                 FormulaParser parser = new FormulaParser(tokens);
-                //parser.RemoveErrorListeners();
-                //parser.AddErrorListener(new Core.API.Parser.FormulaLexerErrorListener());
-                
+                //// Report syntax errors as flags of the parse result, instead of printing them to the console.
+                var syntaxErrors = new SyntaxErrorCollector(parseResult);
+                lexer.RemoveErrorListeners();
+                lexer.AddErrorListener(syntaxErrors);
+                parser.RemoveErrorListeners();
+                parser.AddErrorListener(syntaxErrors);
+
                 FormulaParser.ProgramContext programContext = parser.program();
                 StopTimer("Parsing text");
+                if (syntaxErrors.Count != 0)
+                {
+                    //// The parse tree is incomplete and cannot be visited.
+                    str.Close();
+                    parseResult.Program.Node.GetNodeHash();
+                    return false;
+                }
 
                 StartTimer();
                 this.VisitProgram(programContext);

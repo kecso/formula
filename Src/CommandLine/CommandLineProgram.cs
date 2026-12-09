@@ -80,6 +80,13 @@
                 }
 
                 string line = Console.ReadLine();
+                if (line == null)
+                {
+                    //// End of input (e.g. commands were piped in): nobody can answer, so stop asking.
+                    choice = DigitChoiceKind.Zero;
+                    return true;
+                }
+
                 if (string.IsNullOrWhiteSpace(line) ||
                     !char.IsDigit(line, 0))
                 {

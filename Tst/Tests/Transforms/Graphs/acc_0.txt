@@ -88,6 +88,29 @@ OUT: tests.4ml (93, 4)
 OUT:    tests.4ml (45, 1)
 OUT: Press 0 to stop, or 1 to continue
 OUT: 
+OUT: []> pr 4 GraphOut.E(V(0), V(2))
+OUT: 
+OUT: GraphOut.E(GraphOut.V(0), GraphOut.V(2)) :- tests.4ml (94, 4)
+OUT:   ~dc0 equals
+OUT:    GraphIn.path(GraphIn.V(0), GraphIn.V(2)) :- tests.4ml (11, 4)
+OUT:      ~dc0 equals
+OUT:       GraphIn.E(GraphIn.V(0), GraphIn.V(1)) :- ? (0, 0)
+OUT:       .
+OUT:      ~dc1 equals
+OUT:       GraphIn.path(GraphIn.V(1), GraphIn.V(2)) :- tests.4ml (11, 4)
+OUT:         ~dc0 equals
+OUT:          GraphIn.E(GraphIn.V(1), GraphIn.V(2)) :- ? (0, 0)
+OUT:          .
+OUT:       .
+OUT:    .
+OUT: .
+OUT: tests.4ml (94, 4)
+OUT:    tests.4ml (45, 1)
+OUT:       tests.4ml (45, 1)
+OUT:    tests.4ml (45, 1)
+OUT:       tests.4ml (45, 1)
+OUT: Press 0 to stop, or 1 to continue
+OUT: 
 OUT: []> ap cut = Del(5, Path10)
 OUT: Started apply task with Id 5.
 OUT: 
@@ -182,6 +205,17 @@ OUT:
 OUT: []> ap x = Path10(1)
 OUT: Model Path10 does not take arguments
 OUT: 
+OUT: []> ap not a step
+OUT: CommandLine.4ml (2, 5): Syntax error - no viable alternative at input 'nota'
+OUT: Could not parse transformation step
+OUT: 
+OUT: []> qr Path10 V(
+OUT: CommandLine.4ml (3, 1): Syntax error - no viable alternative at input 'q:-V(.'
+OUT: Could not parse goal
+OUT: 
+OUT: []> sl
+OUT: Started solve task with Id 9.
+OUT: 
 OUT: []> ex 99 nothing
 OUT: 99 is not an task id
 OUT: 
@@ -220,6 +254,7 @@ OUT: 5 | Apply | Done | cut
 OUT: 6 | Apply | Done | ugly
 OUT: 7 | Query | Done | false
 OUT: 8 | Apply | Done | pretty
+OUT: 9 | Solve | Done | true
 OUT: 
 OUT: []> st 0
 OUT: ** Execution statistics
@@ -747,7 +782,7 @@ OUT: []> tul 77
 OUT: No task with ID 77
 OUT: 
 OUT: []> tul *
-OUT: Unloaded 8 tasks
+OUT: Unloaded 9 tasks
 OUT: 
 OUT: []> ls tasks
 OUT: 

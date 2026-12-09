@@ -190,6 +190,32 @@ namespace Microsoft.Formula.Solver
                 }
             }
 
+            else if (embedding is IntRangeEmbedding)
+            {
+                //// A range is encoded as a bit vector offset from its lower bound. The bit vector can hold
+                //// values above the upper bound, so the bounds are added as constraints.
+                var rngEmb = (IntRangeEmbedding)embedding;
+                arithExpr = rngEmb.MkIntCoercion(expr) as ArithExpr;
+                if (arithExpr != null)
+                {
+                    constraint = Solver.Context.MkAnd(
+                        Solver.Context.MkGe(arithExpr, Solver.Context.MkInt(rngEmb.Lower.ToString())),
+                        Solver.Context.MkLe(arithExpr, Solver.Context.MkInt(rngEmb.Upper.ToString())));
+                }
+            }
+
+            else if (embedding is UnionEmbedding || embedding is SingletonEmbedding)
+            {
+                //// E.g. a value whose type is a union of ranges and constants: unbox its integer part.
+                arithExpr = Solver.TypeEmbedder.GetEmbedding(BaseSortKind.Integer).MkCoercion(expr) as ArithExpr;
+            }
+
+            if (arithExpr == null)
+            {
+                throw new NotImplementedException(
+                    string.Format("Arithmetic on symbolic values of sort {0} is not supported by the solver", expr.Sort.Name));
+            }
+
             if (constraint != null)
             {
                 facts.AddEmbeddingConstraint(expr, constraint);
@@ -276,8 +302,25 @@ namespace Microsoft.Formula.Solver
                     }
                     else if (x.Symbol.Kind == SymbolKind.BaseOpSymb)
                     {
-                        Z3ArithExpr arithExpr1 = GetArithExpr(ch.ElementAt(0), facts);
-                        Z3ArithExpr arithExpr2 = GetArithExpr(ch.ElementAt(1), facts);
+                        //// Only arithmetic operators need their operands as arithmetic expressions;
+                        //// equalities and the boolean operators also apply to other kinds of values.
+                        Z3ArithExpr arithExpr1 = null, arithExpr2 = null;
+                        switch (((BaseOpSymb)x.Symbol).OpKind)
+                        {
+                            case OpKind.Add:
+                            case OpKind.Sub:
+                            case OpKind.Mul:
+                            case OpKind.Div:
+                            case RelKind.Lt:
+                            case RelKind.Le:
+                            case RelKind.Gt:
+                            case RelKind.Ge:
+                            case OpKind.SymMax:
+                            case OpKind.SymMin:
+                                arithExpr1 = GetArithExpr(ch.ElementAt(0), facts);
+                                arithExpr2 = GetArithExpr(ch.ElementAt(1), facts);
+                                break;
+                        }
 
                         switch (((BaseOpSymb)x.Symbol).OpKind)
                         {
@@ -314,8 +357,13 @@ namespace Microsoft.Formula.Solver
                                 encodings.Add(x, encp);
                                 return encp;
                             case RelKind.Neq:
+                                var neqLhs = ch.ElementAt(0);
+                                var neqRhs = ch.ElementAt(1);
+                                //// Values with different encodings must be coerced before they can be compared.
                                 encp = Solver.TypeEmbedder.Context.MkNot(
-                                    Solver.TypeEmbedder.Context.MkEq(ch.ElementAt(0), ch.ElementAt(1)));
+                                    neqLhs.Sort.Equals(neqRhs.Sort)
+                                        ? Solver.TypeEmbedder.Context.MkEq(neqLhs, neqRhs)
+                                        : Solver.TypeEmbedder.MkEquality(neqLhs, neqRhs));
                                 return encp;
                             case OpKind.SymCount:
                                 encp = GetSymCountExpr(facts, x, ch);

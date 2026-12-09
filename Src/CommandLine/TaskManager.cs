@@ -189,7 +189,7 @@
                 }
                 else
                 {
-                    row[(int)TaskTableCols.Status] = d.Task.IsCompleted ? "Done" : "Running";
+                    row[(int)TaskTableCols.Status] = d.Task.IsFaulted ? "Failed" : (d.Task.IsCompleted ? "Done" : "Running");
                 }
 
                 colWidths[(int)TaskTableCols.Status] = Math.Max(row[(int)TaskTableCols.Status].Length, colWidths[(int)TaskTableCols.Status]);
@@ -243,6 +243,11 @@
                     {
                         return DateTime.Now - StartTime;
                     }
+                    else if (Task.IsFaulted || Task.IsCanceled)
+                    {
+                        //// There is no result to read the stop time from.
+                        return TimeSpan.Zero;
+                    }
 
                     switch (Kind)
                     {
@@ -265,6 +270,10 @@
                     if (!Task.IsCompleted)
                     {
                         return "?";                 
+                    }
+                    else if (Task.IsFaulted || Task.IsCanceled)
+                    {
+                        return "?";
                     }
 
                     switch (Kind)

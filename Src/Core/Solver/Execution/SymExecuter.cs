@@ -564,6 +564,14 @@
 
         public void PendEqualityConstraint(Z3Expr expr1, Z3Expr expr2)
         {
+            if (!expr1.Sort.Equals(expr2.Sort))
+            {
+                //// The two values have different encodings (e.g. an enumeration and a union type);
+                //// Z3 can only compare them after a coercion.
+                PendConstraint(Solver.TypeEmbedder.MkEquality(expr1, expr2));
+                return;
+            }
+
             PendConstraint(Solver.Context.MkEq(expr1, expr2));
         }
 
@@ -1341,7 +1349,12 @@
                             var expr = Encoder.GetVarEnc(x, varToTypeMap[x]);
                             var interp = model.ConstInterp(expr);
                             var embedding = Solver.TypeEmbedder.GetEmbedding(expr.Sort);
-                            if (embedding is IntRangeEmbedding)
+                            if (interp == null)
+                            {
+                                //// The solver put no constraints on this value; use the default member of its type.
+                                str = embedding.DefaultMember.Item1.ToString();
+                            }
+                            else if (embedding is IntRangeEmbedding)
                             {
                                 IntRangeEmbedding intRangeEmbedding = (IntRangeEmbedding)embedding;
                                 int val = GetIntRange(interp.ToString());
@@ -1371,14 +1384,14 @@
                                 var res = negEmbedding.UnboxingFun.Apply(new Z3Expr[] { interp });
                                 str = ((Z3.IntNum)interp.Args[0]).ToString();
                             }
-                            else if (interp == null)
+                            else if (embedding.Kind == TypeEmbeddingKind.Integer || embedding.Kind == TypeEmbeddingKind.Real)
                             {
-                                // If there were no constraints on the term, use the default
-                                str = embedding.DefaultMember.Item2.ToString();
+                                str = interp.ToString();
                             }
                             else
                             {
-                                str = interp.ToString();
+                                //// Other values (unions, strings, singletons, ...) are boxed Z3 terms; decode them into Formula terms.
+                                str = Solver.TypeEmbedder.MkGround(interp).ToString();
                             }
 
                             return str;

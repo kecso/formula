@@ -1,0 +1,13 @@
+arg: -v: off -w: on -l: "tests.4ml"
+arg: -sl: "join 1 Join.conforms" -ex: "0 0 s"
+arg: -sl: "joinSame 1 JoinSame.conforms" -ex: "1 0 s"
+arg: -sl: "enums 1 Enums.conforms" -ex: "2 0 s"
+arg: -sl: "ranges 1 Ranges.conforms" -ex: "3 0 s"
+arg: -sl: "rangeUnsat 1 RangeUnsat.conforms" -ex: "4 0 s"
+arg: -sl: "strings 1 Strings.conforms" -ex: "5 0 s"
+arg: -sl: "free 1 Free.conforms" -ex: "6 0 s"
+arg: -sl: "unsupported 1 Unsupported.conforms" -ex: "7 0 s"
+arg: -ls: tasks
+arg: -x
+acc: .\
+dsc: Solutions over enumerations, ranges, strings and unconstrained values; joins of symbolic facts; a failing solve task

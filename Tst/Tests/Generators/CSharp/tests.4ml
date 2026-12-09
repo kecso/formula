@@ -1,0 +1,48 @@
+// A domain that uses every kind of type declaration, for the C# data model generator.
+
+domain Shapes
+{
+  Color   ::= { RED, GREEN, BLUE }.
+  Small   ::= { 0..9 }.
+  Mixed   ::= Color + Small + { "none", 1/2 }.
+  Num     ::= Integer + Real.
+
+  Point   ::= new (x: Integer, y: Integer).
+  Named   ::= new (name: String, loc: any Point).
+  Circle  ::= new (center: Point, radius: PosInteger, fill: Color).
+  Poly    ::= new (first: Point, rest: any Poly + { NIL }).
+  Shape   ::= Circle + Poly.
+
+  Owner   ::= fun (shape: Shape -> name: String).
+  Weight  ::= fun (shape: Shape => grams: Natural).
+  Pair    ::= inj (a: Small -> b: Small).
+  Twin    ::= bij (a: Color -> b: Color).
+  Flag    ::= sub (shape: Shape).
+  Tag     ::= (label: String, value: Mixed).
+  Level   ::= new (n: Num, neg: NegInteger, on: Boolean).
+
+  big     ::= (Shape).
+  Tag("big", 1) :- Circle(_, r, _), r > 10.
+  big(s) :- s is Circle, s.radius > 10.
+
+  conforms no Circle(_, _, RED).
+}
+
+model Drawing of Shapes
+{
+  p0 is Point(0, 0).
+  p1 is Point(3, 4).
+  c is Circle(p1, 20, BLUE).
+  Poly(p0, Poly(p1, NIL)).
+  Named("origin", p0).
+  Owner(c, "me").
+  Weight(c, 12).
+  Pair(1, 2).
+  Twin(RED, GREEN).
+  Level(1/3, -2, TRUE).
+}
+
+transform Scale (factor: Integer, in:: Shapes) returns (out:: Shapes)
+{
+  out.Point(a, b) :- in.Point(x, y), a = x * %factor, b = y * %factor.
+}

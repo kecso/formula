@@ -2421,7 +2421,7 @@
 
         private static bool IsField(Node n)
         {
-            return n.NodeKind == NodeKind.Find;
+            return n.NodeKind == NodeKind.Field;
         }
 
         private static bool IsParam(Node n)

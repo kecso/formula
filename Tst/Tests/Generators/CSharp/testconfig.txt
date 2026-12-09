@@ -1,0 +1,8 @@
+arg: -v: off -w: on -l: "tests.4ml"
+arg: -gn: Shapes
+arg: -gn: Drawing
+arg: -gn: Scale
+arg: -gn: NoSuchModule
+arg: -x
+acc: .\
+dsc: Generates C# data models for a domain, a model and a transform

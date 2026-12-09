@@ -457,6 +457,34 @@ namespace Microsoft.Formula.API.ASTQueries
         /// Returns true if an application of the inner function should be parenthesized
         /// when used as an argument to the outer function.
         /// </summary>
+        public bool NeedsParen(OpKind outer, OpKind inner, bool isRightOperand)
+        {
+            if (NeedsParen(outer, inner))
+            {
+                return true;
+            }
+            else if (!isRightOperand)
+            {
+                return false;
+            }
+
+            //// Binary operators associate to the left: a - (b - c) and a / (b * c) need the parentheses,
+            //// otherwise they are read back as (a - b) - c and (a / b) * c.
+            switch (outer)
+            {
+                case OpKind.Sub:
+                    return inner == OpKind.Add ||
+                           inner == OpKind.Sub;
+                case OpKind.Div:
+                case OpKind.Mod:
+                    return inner == OpKind.Mul ||
+                           inner == OpKind.Div ||
+                           inner == OpKind.Mod;
+                default:
+                    return false;
+            }
+        }
+
         public bool NeedsParen(OpKind outer, OpKind inner)
         {
             var schema = ASTQueries.ASTSchema.Instance;

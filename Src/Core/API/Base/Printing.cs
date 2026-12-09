@@ -1004,7 +1004,7 @@
 
                 if (arg2.NodeKind == NodeKind.FuncTerm &&
                     ((FuncTerm)arg2).Function is OpKind &&
-                    ASTQueries.ASTSchema.Instance.NeedsParen((OpKind)fnc.Function, (OpKind)((FuncTerm)arg2).Function))
+                    ASTQueries.ASTSchema.Instance.NeedsParen((OpKind)fnc.Function, (OpKind)((FuncTerm)arg2).Function, true))
                 {
                     yield return new Tuple<Node, PrintData>(
                         arg2,
@@ -1132,7 +1132,8 @@
 
         private static IEnumerable<Tuple<Node, PrintData>> StartQuoteRun(Node node, PrintData data, TextWriter wr, EnvParams envParams)
         {
-            wr.Write(((QuoteRun)node).Text);
+            //// Inside a quotation a back quote and a dollar sign are written twice; the parser stores them unescaped.
+            wr.Write(((QuoteRun)node).Text.Replace("`", "``").Replace("$", "$$"));
             yield break;
         }
 

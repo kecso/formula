@@ -91,6 +91,10 @@ compared after removing timings, dates and absolute paths.
 
 - **Add a case:** create a folder with `tests.4ml` and `testconfig.txt`, run the tests once with
   `FORMULA_UPDATE_ACCEPTED=1`, then review the generated `acc_0.txt` by hand before committing.
+- **Other test classes:** `RoundTripTests` parses every `.4ml` file under `Tst/Tests` and
+  `Doc/Samples`, prints it and checks that the printed text parses to the same program;
+  `AstConstructionTests` builds a program with the `Builder` and with the `Factory` and compares it
+  with the parsed source. `Tst/Tests/Generators/CSharp` is the golden output of `generate`.
 - **Inspect a failure:** set `FORMULA_ACTUAL_DIR=<dir>` to get the actual transcripts as files.
 - **Skip a case:** put a `skip.txt` stating the reason in its folder. Currently skipped:
   `Parsers/RenderErrors` and `Parsers/PostRenderErrors` (need the unbuilt ListParser plugin) and
@@ -98,7 +102,7 @@ compared after removing timings, dates and absolute paths.
 - **Coverage:** from `Src/Tests` run
   `dotnet test Tests.csproj -f net11.0 -p:Platform=<x64|ARM64> --settings coverage.runsettings --collect:"XPlat Code Coverage"`.
   The settings exclude the Antlr-generated parser. Measured 2026-12-09 on hand-written code:
-  57.4% of lines and 51.6% of branches (41.3% / 35.1% before the golden tests were enabled).
+  62.4% of lines and 55.5% of branches (41.3% / 35.1% before the golden tests were enabled).
   The target is 95-100% branch coverage; see the open tasks for what is left.
 
 ## Known issues and workarounds
@@ -159,6 +163,13 @@ Fixed (each has a golden case, mostly `Tst/Tests/Solving/Values` and `Tst/Tests/
   under `env://`: an absolute Unix path in a module reference is now a file name.
 - A prompt for a choice (`proof`, `solve` without arguments) stops at the end of piped input
   instead of looping forever; `solve` without arguments and without a partial model prints the usage.
+- **`generate` threw `ArgumentNullException`** for any type without interfaces (LINQ's `Prepend`
+  replaced a null-tolerant helper), i.e. for every domain: C# generation did not work at all.
+- **The printer changed the meaning of expressions:** `a / (b * c)` and `a - (b - c)` were printed
+  without the parentheses. It also dropped the escapes inside quotations (`$$` and two back quotes),
+  so a printed quotation did not parse.
+- **`Builder.AddField`, `AddMapDom` and `AddMapCod` always failed** (the field check tested for a
+  `Find` node).
 - Earlier: the `truth` crash on `_` and malformed goals, 0-based span columns, and the result types of
   `lstGetAt`, `lstFind` and `lstFindAll`.
 
@@ -185,8 +196,10 @@ Still open:
       values (`Tst/Tests/Operators`), operator misuse errors, and the solver on integers, naturals,
       reals and booleans. Next: the remaining branches of `OpLibrary.cs` (53%; mostly the type
       approximations and the symbolic evaluators), Z3 embeddings for strings, enumerations and
-      ranges (basic cases are in `Tst/Tests/Solving/Values`), printing / builder / API round trips, C# code
-      generation, then per-file branch fill-in. Decide first what to do with code that nothing calls (e.g. `ShapeTrie.cs`,
+      ranges (basic cases are in `Tst/Tests/Solving/Values`), the rest of `Builder.cs` and
+      `Factory.cs` (transforms, machines, configs; 50% and 29%), `Configuration.cs` and plugins,
+      `Env.cs`, then per-file branch fill-in. Printing, C# generation and the basic builder / factory
+      paths are covered now. Decide first what to do with code that nothing calls (e.g. `ShapeTrie.cs`,
       `LiftedRational.cs`, `ByteMap.cs`, `PartiallyOrderedCollection.cs`, the old GPPG parser in
       `ShiftReduceParserCode.cs` / `Parser.cs`, `OldPrinter.cs`): delete it or exclude it.
 - [ ] **Rule linter vs. legacy models.** The linter error "variable with no binding type" rejects

@@ -544,7 +544,7 @@
             PrintConstructors(table.Root, indent);
 
             //// *********************** RealCnst ***********************
-            OpenClass(realName, ref indent, GetInherits(theRealSymbol).Prepend<string>(GroundTermClassName));
+            OpenClass(realName, ref indent, WithGroundTermClass(GetInherits(theRealSymbol)));
             if (options.IsThreadSafeCode)
             {
                 WriteLine("Rational val = default(Rational);", indent);
@@ -565,7 +565,7 @@
             //// *********************** END ***********************            
 
             //// *********************** StringCnst ***********************
-            OpenClass(stringName, ref indent, GetInherits(theStringSymbol).Prepend<string>(GroundTermClassName));
+            OpenClass(stringName, ref indent, WithGroundTermClass(GetInherits(theStringSymbol)));
             if (options.IsThreadSafeCode)
             {
                 WriteLine("string val = default(string);", indent);
@@ -586,7 +586,7 @@
             //// *********************** END ***********************            
 
             //// *********************** Quotation ***********************
-            OpenClass(QuotationClassName, ref indent, argInterfaces.Prepend<string>(GroundTermClassName));
+            OpenClass(QuotationClassName, ref indent, WithGroundTermClass(argInterfaces));
             WriteLine("string val = string.Empty;", indent);
             if (options.IsThreadSafeCode)
             {
@@ -607,7 +607,7 @@
             //// *********************** END ***********************       
 
             //// *********************** UserCnst ***********************
-            OpenClass(UserCnstClassName, ref indent, GetInherits(theTrueSymbol).Prepend<string>(GroundTermClassName));
+            OpenClass(UserCnstClassName, ref indent, WithGroundTermClass(GetInherits(theTrueSymbol)));
             WriteLine(string.Format(
                         "private object val = {0}.{1}.{2};",
                         EscapeIdentifier(options.Classname) + RootSuffix,
@@ -1014,7 +1014,7 @@
                 CloseBlock(ref indent);
             }
 
-            OpenClass(s.Name, ref indent, GetInherits(s).Prepend<string>(GroundTermClassName));
+            OpenClass(s.Name, ref indent, WithGroundTermClass(GetInherits(s)));
             for (int i = 0; i < s.Arity; ++i)
             {
                 WriteLine(string.Format("private {0} _{1}_val = {2}", GetIArgTypeName(s, i), i, MkDefault(s, i)), indent);
@@ -1620,6 +1620,22 @@
             }
 
             return outId;
+        }
+
+        /// <summary>
+        /// The base types of a generated term class: the ground term class, then the interfaces (if any).
+        /// LINQ's Prepend does not accept the null that GetInherits returns for a type without interfaces.
+        /// </summary>
+        private static IEnumerable<string> WithGroundTermClass(IEnumerable<string> interfaces)
+        {
+            yield return GroundTermClassName;
+            if (interfaces != null)
+            {
+                foreach (var i in interfaces)
+                {
+                    yield return i;
+                }
+            }
         }
 
         private IEnumerable<string> GetInherits(Symbol s)

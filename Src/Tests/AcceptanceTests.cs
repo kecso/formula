@@ -109,6 +109,11 @@ namespace Tests
 
                 line = TimingRx.Replace(line, "0.00s.");
                 line = AssemblyPathRx.Replace(line, "(Core.dll)");
+                if (line.StartsWith("(Cached) "))
+                {
+                    //// Whether a dependency is recompiled or taken from the cache differs between platforms.
+                    line = "(Compiled) " + line.Substring("(Cached) ".Length);
+                }
                 if (line.StartsWith(" Id | Kind"))
                 {
                     inTaskTable = true;

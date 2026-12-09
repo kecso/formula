@@ -107,7 +107,7 @@ OUT: Started apply task with Id 6.
 OUT: 
 OUT: []> ex 6 ugly
 OUT: (Compiled) ugly.4ml
-OUT: (Cached) tests.4ml
+OUT: (Compiled) tests.4ml
 OUT: 
 OUT: []> qr ugly DAGs.conforms
 OUT: Started query task with Id 7.
@@ -117,7 +117,7 @@ OUT: Started apply task with Id 8.
 OUT: 
 OUT: []> ex 8 pretty
 OUT: (Compiled) pretty.4ml
-OUT: (Cached) tests.4ml
+OUT: (Compiled) tests.4ml
 OUT: 
 OUT: []> dt pretty
 OUT: Reduced form

@@ -79,13 +79,13 @@ OUT: List complete
 OUT: 
 OUT: []> pr 4 GraphOut.V(0)
 OUT: 
-OUT: GraphOut.V(0) :- env://tests.4ml (93, 4)
+OUT: GraphOut.V(0) :- tests.4ml (93, 4)
 OUT:   ~dc0 equals
 OUT:    GraphIn.V(0) :- ? (0, 0)
 OUT:    .
 OUT: .
-OUT: env://tests.4ml (93, 4)
-OUT:    env://tests.4ml (45, 1)
+OUT: tests.4ml (93, 4)
+OUT:    tests.4ml (45, 1)
 OUT: Press 0 to stop, or 1 to continue
 OUT: 
 OUT: []> ap cut = Del(5, Path10)
@@ -121,7 +121,7 @@ OUT: (Compiled) tests.4ml
 OUT: 
 OUT: []> dt pretty
 OUT: Reduced form
-OUT: model pretty of DAGs at "env://tests.4ml"
+OUT: model pretty of DAGs at "tests.4ml"
 OUT: {
 OUT:   pretty__V__0x0 is V(1),
 OUT:   pretty__V__0x1 is V(2),

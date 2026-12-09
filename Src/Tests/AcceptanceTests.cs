@@ -97,6 +97,12 @@ namespace Tests
             text = text.Replace("\r\n", "\n");
             text = text.Replace(dir.Replace('\\', '/') + "/", "").Replace(dir + Path.DirectorySeparatorChar, "");
 
+            //// On Linux and macOS extract re-installs the source program under the env:// scheme; on Windows it stays a file.
+            foreach (var file in Directory.EnumerateFiles(dir, "*.4ml"))
+            {
+                text = text.Replace("env://" + Path.GetFileName(file), Path.GetFileName(file));
+            }
+
             var lines = new List<string>();
             bool inTaskTable = false, inFileTree = false;
             foreach (var raw in text.Split('\n'))

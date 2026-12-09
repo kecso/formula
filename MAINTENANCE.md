@@ -172,8 +172,10 @@ Still open:
   definitions"; a named union type works.
 - **`toSymbol("TRUE")` returns the string unchanged** (it only converts constructor applications).
 - **`extract` recompiles the source program on Linux and macOS.** The first `extract <apply_id> <name>`
-  reports `(Compiled) tests.4ml` there but `(Cached) tests.4ml` on Windows, so the program is probably
-  not recognised as already installed (path or URI comparison). The golden tests treat both the same.
+  reports `(Compiled) tests.4ml` there but `(Cached) tests.4ml` on Windows, and afterwards the source
+  program is known as `env://tests.4ml` instead of by its file path (visible in `proof` and `det`
+  output). The program is apparently not recognised as already installed (path or URI comparison).
+  The golden tests treat both forms the same.
 - **`solve` without arguments starts a task** instead of printing the usage message.
 - **`extract <solve_id> <n> <name>` prints the solution but does not install a model** called
   `<name>`; `extract <apply_id> <name>` does install it.

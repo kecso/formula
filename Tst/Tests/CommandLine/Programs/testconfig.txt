@@ -1,0 +1,14 @@
+arg: -v: off -w: on
+arg: -ls -ls: vars -ls: progs -ls: tasks -ls: nonsense
+arg: -l: "tests.4ml" -l: "tests.4ml" -l: "missing.4ml" -l -ls: progs
+arg: -p: tests -p: nosuchprog -p
+arg: -dt: DAGs -dt: Add -dt: Path10 -dt: PDAG -dt: NoSuchModule -dt
+arg: -typ: DAGs -typ: Trees -typ: IsoDAGs -typ: Del -typ: NoSuchModule -typ
+arg: -r: Path10 -r: NoSuchModule -r
+arg: -s: "v V(1)" -s: "e E(%v, V(2))" -s: v -s: "bad E(" -s: nosuch -s -ls: vars -d: e -d: nosuch -d -ls: vars
+arg: -v: on -v: off -v: maybe -w: off -w: on -w: maybe -wch: on -wch: off -wch: maybe
+arg: -rl: tests -ls: progs -rl: nosuchprog -rl: "*" -ul: nosuchprog -ul: tests -ls: progs -ul: "*" -rl
+arg: -ch -h -nosuchcommand
+arg: -x
+acc: .\
+dsc: Program management, printing, details, types, variables and interface settings

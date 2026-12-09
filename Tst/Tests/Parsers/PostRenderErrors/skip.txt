@@ -1,0 +1,2 @@
+Needs the ListParser plugin (Tst/Tests/Parsers/ListParser), an old .NET Framework project that is not built.
+The model loads it from a Windows-style relative path (..\ListParser\bin\Debug\ListParser.dll).

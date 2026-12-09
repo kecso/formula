@@ -249,7 +249,10 @@
 
         private Span ToSpan(IToken loc)
         {
-            return new Span(loc.Line, loc.Column, loc.Line, loc.StopIndex, this.parseResult.Name);
+            //// Antlr columns are 0-based; Formula spans are 1-based (as produced by the original parser).
+            var startCol = loc.Column + 1;
+            var length = loc.StopIndex >= loc.StartIndex ? loc.StopIndex - loc.StartIndex : 0;
+            return new Span(loc.Line, startCol, loc.Line, startCol + length, this.parseResult.Name);
         }
 
         private void ResetState()

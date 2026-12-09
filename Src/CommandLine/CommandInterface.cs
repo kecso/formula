@@ -377,6 +377,15 @@ namespace Microsoft.Formula.CommandLine
 
         internal bool DoOptions(out bool isExit, out bool isNonInteractive)
         {
+            return DoOptions(null, out isExit, out isNonInteractive);
+        }
+
+        /// <summary>
+        /// Executes the commands in a switch string, e.g. -l: "file.4ml" -x.
+        /// If switches is null, then the switches are taken from the process command line.
+        /// </summary>
+        internal bool DoOptions(string switches, out bool isExit, out bool isNonInteractive)
+        {
             isExit = false;
             isNonInteractive = false;
 
@@ -391,7 +400,25 @@ namespace Microsoft.Formula.CommandLine
             Options opts;
             string cmdStr;
 
-            if (!OptionParser.Parse(out opts, out errPos, out cmdStr))
+            bool parsed;
+            if (switches == null)
+            {
+                parsed = OptionParser.Parse(out opts, out errPos, out cmdStr);
+            }
+            else if (string.IsNullOrWhiteSpace(switches))
+            {
+                cmdStr = string.Empty;
+                errPos = 0;
+                opts = new Options();
+                parsed = true;
+            }
+            else
+            {
+                cmdStr = switches.Trim();
+                parsed = OptionParser.Parse(cmdStr, out opts, out errPos);
+            }
+
+            if (!parsed)
             {
                 sink.WriteMessageLine("");
                 sink.WriteMessageLine("Could not parse command line arguments", SeverityKind.Error);

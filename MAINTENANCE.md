@@ -1,7 +1,7 @@
 # Maintenance notes
 
 Notes for maintainers: dependency workarounds, known issues and open tasks.
-Last updated 2026-12-08 (upgrade to .NET 8/10/11, Z3 5.5.0, Antlr 4.13.1).
+Last updated 2026-12-09 (upgrade to .NET 8/10/11, Z3 5.5.0, Antlr 4.13.1; golden tests enabled).
 
 ## Toolchain
 
@@ -81,6 +81,26 @@ docker exec formula-nix nix build -L --option extra-platforms x86_64-linux .#def
 fails in this container with `IOException ... 'NuGet-Migrations'`. The flake only sees files
 known to git, so `git add` new files before building.
 
+## Tests and coverage
+
+Tests live in `Src/Tests` (xUnit). Besides the hand-written test classes there are golden-file
+tests (`AcceptanceTests.cs`): every folder under `Tst/Tests` with a `testconfig.txt` is a command
+line session (its `arg:` lines are the switches passed to the CLI) and `acc_0.txt` is the accepted
+console output. The session is replayed in-process through `CommandInterface.DoOptions` and
+compared after removing timings, dates and absolute paths.
+
+- **Add a case:** create a folder with `tests.4ml` and `testconfig.txt`, run the tests once with
+  `FORMULA_UPDATE_ACCEPTED=1`, then review the generated `acc_0.txt` by hand before committing.
+- **Inspect a failure:** set `FORMULA_ACTUAL_DIR=<dir>` to get the actual transcripts as files.
+- **Skip a case:** put a `skip.txt` stating the reason in its folder. Currently skipped:
+  `Parsers/RenderErrors` and `Parsers/PostRenderErrors` (need the unbuilt ListParser plugin) and
+  `TypeSystem/UnificationSat` (see the linter item under open tasks).
+- **Coverage:** from `Src/Tests` run
+  `dotnet test Tests.csproj -f net11.0 -p:Platform=<x64|ARM64> --settings coverage.runsettings --collect:"XPlat Code Coverage"`.
+  The settings exclude the Antlr-generated parser. Measured 2026-12-09 on hand-written code:
+  54.3% of lines and 48.5% of branches (41.3% / 35.1% before the golden tests were enabled).
+  The target is 95-100% branch coverage; see the open tasks for what is left.
+
 ## Known issues and workarounds
 
 ### Z3 .NET binding: `ConstructorList` finalizer crash
@@ -116,9 +136,36 @@ Unsat-core output may differ slightly from older releases.
 On macOS the CLI starts an interactive prompt that reads keys directly and throws
 `InvalidOperationException` when input is piped. Use `-noninteractive` for scripted runs.
 
+### Defects found by the golden tests (not fixed)
+
+- **`proof` on some transform results asserts.** After `apply closed = Complete(Path10)` on
+  `Doc/Samples/graphs.4ml`, `proof <id> GraphOut.E(V(0), V(2))` fails
+  `Contract.Assert(head.Symbol.IsDataConstructor)` in `ProofTree.MkRuleLocators_Unfold` (Debug builds
+  abort; Release builds skip the assert). `proof <id> GraphOut.V(0)` works.
+- **`truth` with a ground goal misses a term created from a transform parameter.** After
+  `apply added = Add(11, Path10)`, `truth <id> GraphOut.V(_)` lists `GraphOut.V(11)` but
+  `truth <id> GraphOut.V(11)` lists nothing.
+- **Syntax errors in command arguments surface as a null reference.** `query Path10 V(` and
+  `apply not a step` print `File access error - Object reference not set to an instance of an object`
+  instead of a syntax error (an exception inside the Antlr parse of the command text).
+- **`solve` without arguments starts a task** instead of printing the usage message.
+- **`extract <solve_id> <n> <name>` prints the solution but does not install a model** called
+  `<name>`; `extract <apply_id> <name>` does install it.
+
 ## Open tasks
 
-- [ ] **Run CI on Linux and Windows.** The upgrade was only built and tested on macOS ARM64.
+- [ ] **Raise test coverage to 95-100% of branches.** Done so far: concrete execution (query,
+      truth, proof, apply, extract) and most CLI commands through golden tests. Next: one model
+      per built-in operator (`OpLibrary.cs`, 15% of branches), Z3 embeddings for strings, reals and
+      ranges, printing / builder / API round trips, C# code generation, then per-file branch
+      fill-in. Decide first what to do with code that nothing calls (e.g. `ShapeTrie.cs`,
+      `LiftedRational.cs`, `ByteMap.cs`, `PartiallyOrderedCollection.cs`, the old GPPG parser in
+      `ShiftReduceParserCode.cs` / `Parser.cs`, `OldPrinter.cs`): delete it or exclude it.
+- [ ] **Rule linter vs. legacy models.** The linter error "variable with no binding type" rejects
+      rules such as `q14 :- x.lft = Tree(...)` that the original FORMULA type-checked. Because of it
+      `Tst/Tests/TypeSystem/UnificationSat` no longer compiles (skipped), and in `UnificationUnsat`
+      and `InterpretedUnsat` it replaces the original type errors. Decide whether that is intended.
+- [ ] **Fix the defects listed under "Defects found by the golden tests".**
 - [ ] **Report the Z3 `ConstructorList` finalizer bug upstream** (see above).
 - [ ] **Dispose Z3 contexts deterministically.** `Solver.Dispose()` is never called; results keep
       their solver alive for `extract`. Disposing when a task or result is discarded would free

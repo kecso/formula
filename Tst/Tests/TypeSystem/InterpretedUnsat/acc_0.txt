@@ -18,7 +18,7 @@ OUT: tests.4ml (19, 27): This constraint is unsatisfiable.
 OUT: tests.4ml (23, 26): This constraint is unsatisfiable.
 OUT: tests.4ml (25, 26): This constraint is unsatisfiable.
 OUT: tests.4ml (27, 26): This constraint is unsatisfiable.
-OUT: tests.4ml (29, 18): This constraint is unsatisfiable.
+OUT: tests.4ml (29, 5): Rule contains a variable(s) x with no binding type. Types are not implicitly generated for variables. Example: x is Type.
 OUT: tests.4ml (31, 41): This constraint is unsatisfiable.
 OUT: tests.4ml (33, 17): Argument 2 of function + is badly typed.
 OUT: tests.4ml (35, 15): Syntax error - or got 3 arguments but needs 2
@@ -27,4 +27,4 @@ OUT: tests.4ml (0, 0): The install operation failed
 OUT: 
 OUT: []> x
 OUT: 
-EXIT: 1
+EXIT: 0

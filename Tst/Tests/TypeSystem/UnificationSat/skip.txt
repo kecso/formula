@@ -1,0 +1,3 @@
+The rule linter (NoBindingTypeError) now rejects rule q14 (selector on a variable with no binding type),
+so the model no longer compiles and the accepted output (from before the linter existed) cannot be reproduced.
+Decide whether the linter is too strict or the model should be updated, then delete this file.

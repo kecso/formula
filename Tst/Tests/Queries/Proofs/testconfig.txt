@@ -1,0 +1,12 @@
+arg: -v: off -w: on -l: "tests.4ml"
+arg: -qr: "LittleCycle DAGs.conforms" -tr: 0 -tr: "0 path(_, _)" -tr: "0 path(V(1), V(1))" -tr: "0 path(V(1), V(3))"
+arg: -pr: "0 path(V(1), V(1))" -pr: "0 DAGs.conforms" -pr: 0
+arg: -qr: "Path10 DAGs.conforms" -pr: 1 -pr: "1 path(V(0), V(3))" -tr: "1 path(V(8), _)" -tr: "1 E(_, V(4))"
+arg: -qr: "Path10 path(V(0), V(9)), no path(V(9), V(0))" -qr: "Path10 path(x, y), x.lbl > y.lbl" -qr: "Path10 count({ p | p is path }) = 45"
+arg: -qr: "Pair IsoDAGs.conforms" -tr: "5 Iso(_, _)" -tr: "5 Left.path(_, _)"
+arg: -qr: "Path10 Trees.conforms" -qr: "NoSuchModel DAGs.conforms" -qr: "Path10 NoSuchGoal" -qr
+arg: -tr: "1 NoSuchSymbol(_)" -tr: "1 V(" -pr: "1 V(100)"
+arg: -ls: tasks -st: 1 -st: "1 3" -st: 42 -st: x -st
+arg: -x
+acc: .\
+dsc: Queries on concrete models, with truth, proof and stats on the results

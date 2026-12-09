@@ -197,6 +197,12 @@ namespace Tests
             }
         }
 
+        public string RawOutput {
+            get {
+                return _strBuilder.ToString();
+            }
+        }
+
         public string[] Output {
             get {
                 return _strBuilder.ToString().Split("\n");
@@ -207,6 +213,7 @@ namespace Tests
         {
             _chooser = chooser;
             _strBuilder = new StringBuilder();
+            _writer = TextWriter.Synchronized(new StringWriter(_strBuilder));
             Console.SetOut(TextWriter.Null);
         }
 
@@ -225,9 +232,14 @@ namespace Tests
             _strBuilder.Append(msg);
         }
 
+        private TextWriter _writer = null;
+
+        /// <summary>
+        /// Terms, modules and programs are printed through this writer, so it must feed the captured output.
+        /// </summary>
         public TextWriter Writer
         {
-            get { return TextWriter.Null; }
+            get { return _writer; }
         }
 
         public void WriteMessage(string msg)

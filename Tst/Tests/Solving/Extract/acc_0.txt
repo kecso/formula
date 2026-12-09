@@ -1,0 +1,63 @@
+=================================
+         Console output          
+=================================
+OUT: 
+OUT: []> v off
+OUT: verbose off
+OUT: 
+OUT: []> w on
+OUT: wait on
+OUT: 
+OUT: []> l tests.4ml
+OUT: (Compiled) tests.4ml
+OUT: 
+OUT: []> sl pm 1 Money.conforms
+OUT: Started solve task with Id 0.
+OUT: 
+OUT: []> ls tasks
+OUT: 
+OUT: All tasks
+OUT: Id | Kind | Status | Result
+OUT: ----|----|----|----
+OUT: 0 | Solve | Done | true
+OUT: 
+OUT: []> ex 0 0 solution
+OUT: Money(1, 0, 6, 5, 2)
+OUT: More(1, 0, 8, 5)
+OUT: Send(9, 5, 6, 7)
+OUT: 
+OUT: 
+OUT: 
+OUT: []> dt solution
+OUT: No module with that name
+OUT: 
+OUT: []> qr solution Money.conforms
+OUT: No module with that name
+OUT: 
+OUT: []> ls tasks
+OUT: 
+OUT: All tasks
+OUT: Id | Kind | Status | Result
+OUT: ----|----|----|----
+OUT: 0 | Solve | Done | true
+OUT: 
+OUT: []> ex 0 x other
+OUT: x is not solution number
+OUT: 
+OUT: []> ex 5 0 other
+OUT: 5 is not an task id
+OUT: 
+OUT: []> sl nomodel 1 Money.conforms
+OUT: No module with that name
+OUT: 
+OUT: []> sl pm x Money.conforms
+OUT: Expected a positive number of solutions
+OUT: 
+OUT: []> sl pm 1 NoGoal
+OUT: CommandLine.4ml (2, 1): The derived constant id NoGoal is undefined.
+OUT: CommandLine.4ml (0, 0): The install operation failed
+OUT: Failed to start solved task.
+OUT: 
+OUT: []> x
+OUT: 
+EXIT: 0

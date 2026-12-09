@@ -88,15 +88,21 @@
 
         private static Term Parse(string t, int start, TermIndex index, out int end)
         {
-            Contract.Requires(!string.IsNullOrEmpty(t) && start < t.Length);
+            //// The string comes from the user. If it is not a well-formed term, then
+            //// null is returned and end is negative; the caller reports the error.
             end = -1;
             bool wasAdded, result;
-            var tstart = t[start];
-            while (char.IsWhiteSpace(tstart))
+            while (t != null && start < t.Length && char.IsWhiteSpace(t[start]))
             {
                 ++start;
-                tstart = t[start];
             }
+
+            if (t == null || start >= t.Length)
+            {
+                return null;
+            }
+
+            var tstart = t[start];
 
             if (tstart == '\"')
             {
@@ -104,7 +110,10 @@
                 do
                 {
                     end = t.IndexOf('\"', end + 1);
-                    Contract.Assert(end >= 0);
+                    if (end < 0)
+                    {
+                        return null;
+                    }
                 }
                 while (t[end - 1] == '\\');
 
@@ -126,21 +135,34 @@
                 if (end < 0)
                 {
                     result = Rational.TryParseDecimal(t.Substring(start).Trim(), out r);
-                    Contract.Assert(result);
+                    if (!result)
+                    {
+                        end = -1;
+                        return null;
+                    }
+
                     end = t.Length - 1;
                 }
                 else
                 {
                     --end;
                     result = Rational.TryParseDecimal(t.Substring(start, end - start + 1).Trim(), out r);
-                    Contract.Assert(result);
+                    if (!result)
+                    {
+                        end = -1;
+                        return null;
+                    }
                 }
 
                 return index.MkCnst(r, out wasAdded);
             }
             else
             {
-                Contract.Assert(char.IsLetter(tstart) || tstart == '_');
+                if (!char.IsLetter(tstart) && tstart != '_')
+                {
+                    return null;
+                }
+
                 UserSymbol us, other;
 
                 var end1 = t.IndexOf(',', start);
@@ -151,7 +173,13 @@
                 if (end < 0)
                 {
                     us = index.SymbolTable.Resolve(t.Substring(start).Trim(), out other);
-                    Contract.Assert(us != null && other == null && us.Kind == SymbolKind.UserCnstSymb);
+                    if (us == null || other != null || us.Kind != SymbolKind.UserCnstSymb)
+                    {
+                        //// Not a constant (e.g. the don't care "_"); the caller falls back to the general goal parser.
+                        end = -1;
+                        return null;
+                    }
+
                     end = t.Length - 1;
                     return index.MkApply(us, TermIndex.EmptyArgs, out wasAdded);
                 }
@@ -169,7 +197,12 @@
                 else
                 {
                     us = index.SymbolTable.Resolve(t.Substring(start, end - start).Trim(), out other);
-                    Contract.Assert(us != null && other == null && us.IsDataConstructor);
+                    if (us == null || other != null || !us.IsDataConstructor)
+                    {
+                        end = -1;
+                        return null;
+                    }
+
                     var args = new Term[us.Arity];
                     for (int i = 0; i < us.Arity; ++i)
                     {
@@ -190,7 +223,10 @@
                             end = t.IndexOf(')', end + 1);
                         }
 
-                        Contract.Assert(end >= 0);
+                        if (end < 0)
+                        {
+                            return null;
+                        }
                     }
 
                     return index.MkApply(us, args, out wasAdded);

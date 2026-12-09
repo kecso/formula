@@ -1,0 +1,760 @@
+=================================
+         Console output          
+=================================
+OUT: 
+OUT: []> v off
+OUT: verbose off
+OUT: 
+OUT: []> w on
+OUT: wait on
+OUT: 
+OUT: []> l tests.4ml
+OUT: (Compiled) tests.4ml
+OUT: 
+OUT: []> ap added = Add(11, Path10)
+OUT: Started apply task with Id 0.
+OUT: 
+OUT: []> ls tasks
+OUT: 
+OUT: All tasks
+OUT: Id | Kind | Status | Result
+OUT: ----|----|----|----
+OUT: 0 | Apply | Done | added
+OUT: 
+OUT: []> tr 0 GraphOut.V(0)
+OUT: Listing all derived values...
+OUT:    GraphOut.V(0)
+OUT: List complete
+OUT: 
+OUT: []> tr 0 GraphOut.V(_)
+OUT: Listing all derived values...
+OUT:    GraphOut.V(0)
+OUT:    GraphOut.V(1)
+OUT:    GraphOut.V(2)
+OUT:    GraphOut.V(3)
+OUT:    GraphOut.V(4)
+OUT:    GraphOut.V(5)
+OUT:    GraphOut.V(6)
+OUT:    GraphOut.V(7)
+OUT:    GraphOut.V(8)
+OUT:    GraphOut.V(9)
+OUT:    GraphOut.V(11)
+OUT: List complete
+OUT: 
+OUT: []> tr 0 GraphOut.V(12)
+OUT: Listing all derived values...
+OUT: List complete
+OUT: 
+OUT: []> tr 0
+OUT: You must supply a goal term
+OUT: 
+OUT: []> ex 0 added
+OUT: (Compiled) added.4ml
+OUT: (Compiled) tests.4ml
+OUT: 
+OUT: []> qr added DAGs.conforms
+OUT: Started query task with Id 1.
+OUT: 
+OUT: []> qr added V(11)
+OUT: Started query task with Id 2.
+OUT: 
+OUT: []> qr added V(12)
+OUT: Started query task with Id 3.
+OUT: 
+OUT: []> ap closed = Complete(Path10)
+OUT: Started apply task with Id 4.
+OUT: 
+OUT: []> tr 4 GraphOut.E(V(0), _)
+OUT: Listing all derived values...
+OUT:    GraphOut.E(V(0), V(1))
+OUT:    GraphOut.E(V(0), V(2))
+OUT:    GraphOut.E(V(0), V(3))
+OUT:    GraphOut.E(V(0), V(4))
+OUT:    GraphOut.E(V(0), V(5))
+OUT:    GraphOut.E(V(0), V(6))
+OUT:    GraphOut.E(V(0), V(7))
+OUT:    GraphOut.E(V(0), V(8))
+OUT:    GraphOut.E(V(0), V(9))
+OUT: List complete
+OUT: 
+OUT: []> pr 4 GraphOut.V(0)
+OUT: 
+OUT: GraphOut.V(0) :- env://tests.4ml (93, 4)
+OUT:   ~dc0 equals
+OUT:    GraphIn.V(0) :- ? (0, 0)
+OUT:    .
+OUT: .
+OUT: env://tests.4ml (93, 4)
+OUT:    env://tests.4ml (45, 1)
+OUT: Press 0 to stop, or 1 to continue
+OUT: 
+OUT: []> ap cut = Del(5, Path10)
+OUT: Started apply task with Id 5.
+OUT: 
+OUT: []> tr 5 GraphOut.E(_, _)
+OUT: Listing all derived values...
+OUT:    GraphOut.E(V(0), V(1))
+OUT:    GraphOut.E(V(1), V(2))
+OUT:    GraphOut.E(V(2), V(3))
+OUT:    GraphOut.E(V(3), V(4))
+OUT:    GraphOut.E(V(6), V(7))
+OUT:    GraphOut.E(V(7), V(8))
+OUT:    GraphOut.E(V(8), V(9))
+OUT: List complete
+OUT: 
+OUT: []> ap ugly = UglyCopy(LittleCycle)
+OUT: Started apply task with Id 6.
+OUT: 
+OUT: []> ex 6 ugly
+OUT: (Compiled) ugly.4ml
+OUT: (Cached) tests.4ml
+OUT: 
+OUT: []> qr ugly DAGs.conforms
+OUT: Started query task with Id 7.
+OUT: 
+OUT: []> ap pretty = PrettyCopy(LittleCycle)
+OUT: Started apply task with Id 8.
+OUT: 
+OUT: []> ex 8 pretty
+OUT: (Compiled) pretty.4ml
+OUT: (Cached) tests.4ml
+OUT: 
+OUT: []> dt pretty
+OUT: Reduced form
+OUT: model pretty of DAGs at "env://tests.4ml"
+OUT: {
+OUT:   pretty__V__0x0 is V(1),
+OUT:   pretty__V__0x1 is V(2),
+OUT:   pretty__E__0x2 is E(pretty__V__0x0, pretty__V__0x1),
+OUT:   pretty__E__0x3 is E(pretty__V__0x1, pretty__V__0x0).
+OUT: }
+OUT: 
+OUT: Symbol table
+OUT:   Space   |     Name      | Arity | Kind
+OUT: ----------|---------------|-------|-------
+OUT:           |    Boolean    |   0   |  unn
+OUT:           |       E       |   2   |  con
+OUT:           |     FALSE     |   0   | ncnst
+OUT:           |    Integer    |   0   |  unn
+OUT:           |    Natural    |   0   |  unn
+OUT:           |  NegInteger   |   0   |  unn
+OUT:           |  PosInteger   |   0   |  unn
+OUT:           |     Real      |   0   |  unn
+OUT:           |    String     |   0   |  unn
+OUT:           |     TRUE      |   0   | ncnst
+OUT:           |     Thing     |   0   |  unn
+OUT:           |       V       |   1   |  con
+OUT:           |     path      |   2   |  con
+OUT:    DAGs   |      Any      |   0   |  unn
+OUT:    DAGs   |   Constant    |   0   |  unn
+OUT:    DAGs   |     Data      |   0   |  unn
+OUT:    DAGs   |   conforms    |   0   | dcnst
+OUT:    DAGs   | notFunctional |   0   | dcnst
+OUT:    DAGs   | notInjective  |   0   | dcnst
+OUT:    DAGs   |  notInvTotal  |   0   | dcnst
+OUT:    DAGs   | notRelational |   0   | dcnst
+OUT:    DAGs   |   notTotal    |   0   | dcnst
+OUT:    DAGs   |  ~conforms0   |   0   | dcnst
+OUT:  Digraphs |      Any      |   0   |  unn
+OUT:  Digraphs |   Constant    |   0   |  unn
+OUT:  Digraphs |     Data      |   0   |  unn
+OUT:  Digraphs |   conforms    |   0   | dcnst
+OUT:  Digraphs | notFunctional |   0   | dcnst
+OUT:  Digraphs | notInjective  |   0   | dcnst
+OUT:  Digraphs |  notInvTotal  |   0   | dcnst
+OUT:  Digraphs | notRelational |   0   | dcnst
+OUT:  Digraphs |   notTotal    |   0   | dcnst
+OUT:   pretty  |    ensures    |   0   | dcnst
+OUT:   pretty  |   requires    |   0   | dcnst
+OUT: 
+OUT: Type constants:  #Boolean #E #E[0] #E[1] #Integer #Natural #NegInteger #PosInteger #Real #String #Thing #V #V[0] #path #path[0] #path[1] DAGs.#Any DAGs.#Constant DAGs.#Data Digraphs.#Any Digraphs.#Constant Digraphs.#Data
+OUT: Symbolic constants:  pretty.%pretty__E__0x2 pretty.%pretty__E__0x3 pretty.%pretty__V__0x0 pretty.%pretty__V__0x1
+OUT: Rationals: 1 2
+OUT: Strings:
+OUT: Variables: u v w
+OUT: 
+OUT: []> ap bad = NoSuchTransform(Path10)
+OUT: No module with that name
+OUT: 
+OUT: []> ap bad = Add(Path10)
+OUT: Transform Add requires 2 arguments, but got 1
+OUT: 
+OUT: []> ap x = Path10(1)
+OUT: Model Path10 does not take arguments
+OUT: 
+OUT: []> ex 99 nothing
+OUT: 99 is not an task id
+OUT: 
+OUT: []> ex x y
+OUT: x is not task id
+OUT: 
+OUT: []> ex
+OUT: Extract and install a result. Use: extract (app_id | solv_id n) output_name [render_class render_dll]
+OUT: 
+OUT: []> tr 99 _
+OUT: 99 is not a query/apply id
+OUT: 
+OUT: []> tr x
+OUT: x is not a query/apply id
+OUT: 
+OUT: []> tr
+OUT: Test if a ground term is derivable under a model/apply. Use: truth task_id [term]
+OUT: 
+OUT: []> pr 99 _
+OUT: 99 is not a query/apply id
+OUT: 
+OUT: []> pr
+OUT: Enumerate proofs that a ground term is derivable under a model/apply. Use: proof task_id [term]
+OUT: 
+OUT: []> ls tasks
+OUT: 
+OUT: All tasks
+OUT: Id | Kind | Status | Result
+OUT: ----|----|----|----
+OUT: 0 | Apply | Done | added
+OUT: 1 | Query | Done | true
+OUT: 2 | Query | Done | true
+OUT: 3 | Query | Done | false
+OUT: 4 | Apply | Done | closed
+OUT: 5 | Apply | Done | cut
+OUT: 6 | Apply | Done | ugly
+OUT: 7 | Query | Done | false
+OUT: 8 | Apply | Done | pretty
+OUT: 
+OUT: []> st 0
+OUT: ** Execution statistics
+OUT: Number of rules       : 55
+OUT: Number of strata      : 3
+OUT: Current stratum       : 2
+OUT: Current fixpoint size : 1
+OUT: ID: 22, Stratum: 0
+OUT: ~312(u, w, ~dc0, v, ~dc1)
+OUT:   :-
+OUT:     ~dc0[GraphIn.E(u, v): GraphIn.E]
+OUT:     ~dc1[GraphIn.path(v, w): GraphIn.path]
+OUT:     =(~dc0, GraphIn.E(u, v))
+OUT:     =(~dc1, GraphIn.path(v, w))
+OUT:     .
+OUT: Rule: 22, Acts: 54, TotalPend: 42, TotalFail: 12
+OUT: ID: 62, Stratum: 0
+OUT: ~352(u, w, ~dc0, v, ~dc1)
+OUT:   :-
+OUT:     ~dc0[GraphOut.E(u, v): GraphOut.E]
+OUT:     ~dc1[GraphOut.path(v, w): GraphOut.path]
+OUT:     =(~dc0, GraphOut.E(u, v))
+OUT:     =(~dc1, GraphOut.path(v, w))
+OUT:     .
+OUT: Rule: 62, Acts: 54, TotalPend: 39, TotalFail: 15
+OUT: ID: 97, Stratum: 0
+OUT: GraphIn.path(u, w): GraphIn.path(GraphIn.V, GraphIn.V)
+OUT:   :-
+OUT:     [~312(u, w, ~dc0, v, ~dc1)]
+OUT:     .
+OUT: Rule: 97, Acts: 36, TotalPend: 36, TotalFail: 0
+OUT: ID: 117, Stratum: 0
+OUT: GraphOut.path(u, w): GraphOut.path(GraphOut.V, GraphOut.V)
+OUT:   :-
+OUT:     [~352(u, w, ~dc0, v, ~dc1)]
+OUT:     .
+OUT: Rule: 117, Acts: 36, TotalPend: 36, TotalFail: 0
+OUT: ID: 77, Stratum: 0
+OUT: ~367(~dc0, ~arg1, ~dc1, ~arg1', ~dc2, ~dc3)
+OUT:   :-
+OUT:     ~dc0[GraphOut.~rel~E(GraphOut.E(~arg1', ~dc1)): GraphOut.~rel~E]
+OUT:     ~arg1'[~arg1': GraphOut.V]
+OUT:     =(~arg1, ~arg1')
+OUT:     =(~arg1', ~dc3)
+OUT:     =(~dc1, ~dc2)
+OUT:     :(~arg1', GraphOut.V)
+OUT:     =(~dc0, GraphOut.~rel~E(GraphOut.E(~arg1', ~dc1)))
+OUT:     .
+OUT: Rule: 77, Acts: 20, TotalPend: 9, TotalFail: 11
+OUT: ID: 78, Stratum: 0
+OUT: ~368(~dc0, ~dc1, ~dc2, ~dc3, ~arg2, ~arg2')
+OUT:   :-
+OUT:     ~dc0[GraphOut.~rel~E(GraphOut.E(~dc1, ~arg2')): GraphOut.~rel~E]
+OUT:     ~arg2'[~arg2': GraphOut.V]
+OUT:     =(~arg2, ~arg2')
+OUT:     =(~dc2, ~arg2')
+OUT:     =(~dc1, ~dc3)
+OUT:     :(~arg2', GraphOut.V)
+OUT:     =(~dc0, GraphOut.~rel~E(GraphOut.E(~dc1, ~arg2')))
+OUT:     .
+OUT: Rule: 78, Acts: 20, TotalPend: 9, TotalFail: 11
+OUT: ID: 18, Stratum: 0
+OUT: ~308(~dc0, ~arg1, ~dc1, ~arg1', ~dc2, ~dc3)
+OUT:   :-
+OUT:     ~dc0[GraphIn.~rel~E(GraphIn.E(~arg1', ~dc1)): GraphIn.~rel~E]
+OUT:     ~arg1'[~arg1': GraphIn.V]
+OUT:     :(~arg1', GraphIn.V)
+OUT:     =(~dc0, GraphIn.~rel~E(GraphIn.E(~arg1', ~dc1)))
+OUT:     =(~arg1, ~arg1')
+OUT:     =(~arg1', ~dc3)
+OUT:     =(~dc1, ~dc2)
+OUT:     .
+OUT: Rule: 18, Acts: 19, TotalPend: 14, TotalFail: 5
+OUT: ID: 19, Stratum: 0
+OUT: ~309(~dc0, ~dc1, ~dc2, ~dc3, ~arg2, ~arg2')
+OUT:   :-
+OUT:     ~dc0[GraphIn.~rel~E(GraphIn.E(~dc1, ~arg2')): GraphIn.~rel~E]
+OUT:     ~arg2'[~arg2': GraphIn.V]
+OUT:     :(~arg2', GraphIn.V)
+OUT:     =(~dc0, GraphIn.~rel~E(GraphIn.E(~dc1, ~arg2')))
+OUT:     =(~arg2, ~arg2')
+OUT:     =(~dc2, ~arg2')
+OUT:     =(~dc1, ~dc3)
+OUT:     .
+OUT: Rule: 19, Acts: 19, TotalPend: 12, TotalFail: 7
+OUT: ID: 92, Stratum: 0
+OUT: GraphOut.V(x): GraphOut.V(Integer)
+OUT:   :-
+OUT:     ~dc0[GraphIn.V(x): GraphIn.V]
+OUT:     =(~dc0, GraphIn.V(x))
+OUT:     .
+OUT: Rule: 92, Acts: 10, TotalPend: 10, TotalFail: 0
+OUT: ID: 93, Stratum: 0
+OUT: GraphOut.E(-->("GraphIn", "GraphOut", x), -->("GraphIn", "GraphOut", y)): GraphOut.E(GraphOut.V, GraphOut.V)
+OUT:   :-
+OUT:     ~dc0[GraphIn.E(x, y): GraphIn.E]
+OUT:     =(~dc0, GraphIn.E(x, y))
+OUT:     .
+OUT: Rule: 93, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 96, Stratum: 0
+OUT: GraphIn.path(u, w): GraphIn.path(GraphIn.V, GraphIn.V)
+OUT:   :-
+OUT:     ~dc0[GraphIn.E(u, w): GraphIn.E]
+OUT:     =(~dc0, GraphIn.E(u, w))
+OUT:     .
+OUT: Rule: 96, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 112, Stratum: 0
+OUT: ~273(~arg1, ~arg1')
+OUT:   :-
+OUT:     [~308(~dc0, ~arg1, ~dc1, ~arg1', ~dc2, ~dc3)]
+OUT:     .
+OUT: Rule: 112, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 113, Stratum: 1
+OUT: GraphIn.Digraphs.notRelational: GraphIn.Digraphs.notRelational
+OUT:   :-
+OUT:     ~dc0[GraphIn.~rel~E(GraphIn.E(~arg1, ~dc1)): GraphIn.~rel~E]
+OUT:     =(~dc0, GraphIn.~rel~E(GraphIn.E(~arg1, ~dc1)))
+OUT:     :(~arg1, GraphIn.V)
+OUT:     no(~273(~arg1, TRUE))
+OUT:     .
+OUT: Rule: 113, Acts: 9, TotalPend: 0, TotalFail: 9
+OUT: ID: 114, Stratum: 0
+OUT: ~274(~arg2, ~arg2')
+OUT:   :-
+OUT:     [~309(~dc0, ~dc1, ~dc2, ~dc3, ~arg2, ~arg2')]
+OUT:     .
+OUT: Rule: 114, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 115, Stratum: 1
+OUT: GraphIn.Digraphs.notRelational: GraphIn.Digraphs.notRelational
+OUT:   :-
+OUT:     ~dc0[GraphIn.~rel~E(GraphIn.E(~dc1, ~arg2)): GraphIn.~rel~E]
+OUT:     =(~dc0, GraphIn.~rel~E(GraphIn.E(~dc1, ~arg2)))
+OUT:     :(~arg2, GraphIn.V)
+OUT:     no(~274(~arg2, TRUE))
+OUT:     .
+OUT: Rule: 115, Acts: 9, TotalPend: 0, TotalFail: 9
+OUT: ID: 116, Stratum: 0
+OUT: GraphOut.path(u, w): GraphOut.path(GraphOut.V, GraphOut.V)
+OUT:   :-
+OUT:     ~dc0[GraphOut.E(u, w): GraphOut.E]
+OUT:     =(~dc0, GraphOut.E(u, w))
+OUT:     .
+OUT: Rule: 116, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 132, Stratum: 0
+OUT: ~286(~arg1, ~arg1')
+OUT:   :-
+OUT:     [~367(~dc0, ~arg1, ~dc1, ~arg1', ~dc2, ~dc3)]
+OUT:     .
+OUT: Rule: 132, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 133, Stratum: 1
+OUT: GraphOut.Digraphs.notRelational: GraphOut.Digraphs.notRelational
+OUT:   :-
+OUT:     ~dc0[GraphOut.~rel~E(GraphOut.E(~arg1, ~dc1)): GraphOut.~rel~E]
+OUT:     =(~dc0, GraphOut.~rel~E(GraphOut.E(~arg1, ~dc1)))
+OUT:     :(~arg1, GraphOut.V)
+OUT:     no(~286(~arg1, TRUE))
+OUT:     .
+OUT: Rule: 133, Acts: 9, TotalPend: 0, TotalFail: 9
+OUT: ID: 134, Stratum: 0
+OUT: ~287(~arg2, ~arg2')
+OUT:   :-
+OUT:     [~368(~dc0, ~dc1, ~dc2, ~dc3, ~arg2, ~arg2')]
+OUT:     .
+OUT: Rule: 134, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 135, Stratum: 1
+OUT: GraphOut.Digraphs.notRelational: GraphOut.Digraphs.notRelational
+OUT:   :-
+OUT:     ~dc0[GraphOut.~rel~E(GraphOut.E(~dc1, ~arg2)): GraphOut.~rel~E]
+OUT:     =(~dc0, GraphOut.~rel~E(GraphOut.E(~dc1, ~arg2)))
+OUT:     :(~arg2, GraphOut.V)
+OUT:     no(~287(~arg2, TRUE))
+OUT:     .
+OUT: Rule: 135, Acts: 9, TotalPend: 0, TotalFail: 9
+OUT: ID: 141, Stratum: 0
+OUT: GraphIn.~rel~E(~dc1): GraphIn.~rel~E
+OUT:   :-
+OUT:     [~395(~dc1)]
+OUT:     .
+OUT: Rule: 141, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 143, Stratum: 0
+OUT: GraphOut.~rel~E(~dc1): GraphOut.~rel~E
+OUT:   :-
+OUT:     [~396(~dc1)]
+OUT:     .
+OUT: Rule: 143, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 105, Stratum: 2
+OUT: GraphIn.DAGs.conforms: GraphIn.DAGs.conforms
+OUT:   :-
+OUT:     ~dc0[GraphIn.DAGs.~conforms0: GraphIn.DAGs.~conforms0]
+OUT:     ~dc1[GraphIn.Digraphs.conforms: GraphIn.Digraphs.conforms]
+OUT:     =(GraphIn.DAGs.~conforms0, ~dc0)
+OUT:     =(GraphIn.Digraphs.conforms, ~dc1)
+OUT:     no(~261(TRUE))
+OUT:     no(~262(TRUE))
+OUT:     no(~263(TRUE))
+OUT:     no(~264(TRUE))
+OUT:     no(~265(TRUE))
+OUT:     .
+OUT: Rule: 105, Acts: 2, TotalPend: 1, TotalFail: 1
+OUT: ID: 125, Stratum: 2
+OUT: GraphOut.DAGs.conforms: GraphOut.DAGs.conforms
+OUT:   :-
+OUT:     ~dc0[GraphOut.DAGs.~conforms0: GraphOut.DAGs.~conforms0]
+OUT:     ~dc1[GraphOut.Digraphs.conforms: GraphOut.Digraphs.conforms]
+OUT:     =(GraphOut.DAGs.~conforms0, ~dc0)
+OUT:     =(GraphOut.Digraphs.conforms, ~dc1)
+OUT:     no(~276(TRUE))
+OUT:     no(~277(TRUE))
+OUT:     no(~278(TRUE))
+OUT:     no(~279(TRUE))
+OUT:     no(~280(TRUE))
+OUT:     .
+OUT: Rule: 125, Acts: 2, TotalPend: 2, TotalFail: 0
+OUT: ID: 91, Stratum: 0
+OUT: GraphOut.V(~scvar_Add@%id): GraphOut.V(Integer)
+OUT:   :-
+OUT:     ~scfind_Add@%id[~scValue(Add.%id, ~scvar_Add@%id): ~scValue]
+OUT:     =(~scfind_Add@%id, ~scValue(Add.%id, ~scvar_Add@%id))
+OUT:     .
+OUT: Rule: 91, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: ID: 94, Stratum: 0
+OUT: Add.requires: Add.requires
+OUT:   :-
+OUT:     .
+OUT: Rule: 94, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: ID: 95, Stratum: 0
+OUT: Add.ensures: Add.ensures
+OUT:   :-
+OUT:     .
+OUT: Rule: 95, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: ID: 99, Stratum: 1
+OUT: GraphIn.DAGs.~conforms0: GraphIn.DAGs.~conforms0
+OUT:   :-
+OUT:     no(~259(TRUE))
+OUT:     .
+OUT: Rule: 99, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: ID: 111, Stratum: 2
+OUT: GraphIn.Digraphs.conforms: GraphIn.Digraphs.conforms
+OUT:   :-
+OUT:     no(~266(TRUE))
+OUT:     no(~267(TRUE))
+OUT:     no(~268(TRUE))
+OUT:     no(~269(TRUE))
+OUT:     no(~270(TRUE))
+OUT:     .
+OUT: Rule: 111, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: ID: 119, Stratum: 1
+OUT: GraphOut.DAGs.~conforms0: GraphOut.DAGs.~conforms0
+OUT:   :-
+OUT:     no(~275(TRUE))
+OUT:     .
+OUT: Rule: 119, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: ID: 131, Stratum: 2
+OUT: GraphOut.Digraphs.conforms: GraphOut.Digraphs.conforms
+OUT:   :-
+OUT:     no(~281(TRUE))
+OUT:     no(~282(TRUE))
+OUT:     no(~283(TRUE))
+OUT:     no(~284(TRUE))
+OUT:     no(~285(TRUE))
+OUT:     .
+OUT: Rule: 131, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: Listed 31 of 31 activations
+OUT: 
+OUT: []> st 4
+OUT: ** Execution statistics
+OUT: Number of rules       : 54
+OUT: Number of strata      : 3
+OUT: Current stratum       : 2
+OUT: Current fixpoint size : 1
+OUT: ID: 60, Stratum: 0
+OUT: ~345(u, w, ~dc0, v, ~dc1)
+OUT:   :-
+OUT:     ~dc0[GraphOut.E(u, v): GraphOut.E]
+OUT:     ~dc1[GraphOut.path(v, w): GraphOut.path]
+OUT:     =(~dc0, GraphOut.E(u, v))
+OUT:     =(~dc1, GraphOut.path(v, w))
+OUT:     .
+OUT: Rule: 60, Acts: 90, TotalPend: 143, TotalFail: 29
+OUT: ID: 114, Stratum: 0
+OUT: GraphOut.path(u, w): GraphOut.path(GraphOut.V, GraphOut.V)
+OUT:   :-
+OUT:     [~345(u, w, ~dc0, v, ~dc1)]
+OUT:     .
+OUT: Rule: 114, Acts: 120, TotalPend: 120, TotalFail: 0
+OUT: ID: 75, Stratum: 0
+OUT: ~360(~dc0, ~arg1, ~dc1, ~arg1', ~dc2, ~dc3)
+OUT:   :-
+OUT:     ~dc0[GraphOut.~rel~E(GraphOut.E(~arg1', ~dc1)): GraphOut.~rel~E]
+OUT:     ~arg1'[~arg1': GraphOut.V]
+OUT:     =(~arg1, ~arg1')
+OUT:     =(~arg1', ~dc3)
+OUT:     =(~dc1, ~dc2)
+OUT:     :(~arg1', GraphOut.V)
+OUT:     =(~dc0, GraphOut.~rel~E(GraphOut.E(~arg1', ~dc1)))
+OUT:     .
+OUT: Rule: 75, Acts: 55, TotalPend: 51, TotalFail: 20
+OUT: ID: 20, Stratum: 0
+OUT: ~305(u, w, ~dc0, v, ~dc1)
+OUT:   :-
+OUT:     ~dc0[GraphIn.E(u, v): GraphIn.E]
+OUT:     ~dc1[GraphIn.path(v, w): GraphIn.path]
+OUT:     =(~dc0, GraphIn.E(u, v))
+OUT:     =(~dc1, GraphIn.path(v, w))
+OUT:     .
+OUT: Rule: 20, Acts: 54, TotalPend: 47, TotalFail: 12
+OUT: ID: 76, Stratum: 0
+OUT: ~361(~dc0, ~dc1, ~dc2, ~dc3, ~arg2, ~arg2')
+OUT:   :-
+OUT:     ~dc0[GraphOut.~rel~E(GraphOut.E(~dc1, ~arg2')): GraphOut.~rel~E]
+OUT:     ~arg2'[~arg2': GraphOut.V]
+OUT:     =(~arg2, ~arg2')
+OUT:     =(~dc2, ~arg2')
+OUT:     =(~dc1, ~dc3)
+OUT:     :(~arg2', GraphOut.V)
+OUT:     =(~dc0, GraphOut.~rel~E(GraphOut.E(~dc1, ~arg2')))
+OUT:     .
+OUT: Rule: 76, Acts: 55, TotalPend: 46, TotalFail: 10
+OUT: ID: 90, Stratum: 0
+OUT: GraphOut.E(-->("GraphIn", "GraphOut", x), -->("GraphIn", "GraphOut", y)): GraphOut.E(GraphOut.V, GraphOut.V)
+OUT:   :-
+OUT:     ~dc0[GraphIn.path(x, y): GraphIn.path]
+OUT:     =(~dc0, GraphIn.path(x, y))
+OUT:     .
+OUT: Rule: 90, Acts: 45, TotalPend: 45, TotalFail: 0
+OUT: ID: 113, Stratum: 0
+OUT: GraphOut.path(u, w): GraphOut.path(GraphOut.V, GraphOut.V)
+OUT:   :-
+OUT:     ~dc0[GraphOut.E(u, w): GraphOut.E]
+OUT:     =(~dc0, GraphOut.E(u, w))
+OUT:     .
+OUT: Rule: 113, Acts: 45, TotalPend: 45, TotalFail: 0
+OUT: ID: 129, Stratum: 0
+OUT: ~283(~arg1, ~arg1')
+OUT:   :-
+OUT:     [~360(~dc0, ~arg1, ~dc1, ~arg1', ~dc2, ~dc3)]
+OUT:     .
+OUT: Rule: 129, Acts: 45, TotalPend: 45, TotalFail: 0
+OUT: ID: 130, Stratum: 1
+OUT: GraphOut.Digraphs.notRelational: GraphOut.Digraphs.notRelational
+OUT:   :-
+OUT:     ~dc0[GraphOut.~rel~E(GraphOut.E(~arg1, ~dc1)): GraphOut.~rel~E]
+OUT:     =(~dc0, GraphOut.~rel~E(GraphOut.E(~arg1, ~dc1)))
+OUT:     :(~arg1, GraphOut.V)
+OUT:     no(~283(~arg1, TRUE))
+OUT:     .
+OUT: Rule: 130, Acts: 45, TotalPend: 0, TotalFail: 45
+OUT: ID: 131, Stratum: 0
+OUT: ~284(~arg2, ~arg2')
+OUT:   :-
+OUT:     [~361(~dc0, ~dc1, ~dc2, ~dc3, ~arg2, ~arg2')]
+OUT:     .
+OUT: Rule: 131, Acts: 45, TotalPend: 45, TotalFail: 0
+OUT: ID: 132, Stratum: 1
+OUT: GraphOut.Digraphs.notRelational: GraphOut.Digraphs.notRelational
+OUT:   :-
+OUT:     ~dc0[GraphOut.~rel~E(GraphOut.E(~dc1, ~arg2)): GraphOut.~rel~E]
+OUT:     =(~dc0, GraphOut.~rel~E(GraphOut.E(~dc1, ~arg2)))
+OUT:     :(~arg2, GraphOut.V)
+OUT:     no(~284(~arg2, TRUE))
+OUT:     .
+OUT: Rule: 132, Acts: 45, TotalPend: 0, TotalFail: 45
+OUT: ID: 140, Stratum: 0
+OUT: GraphOut.~rel~E(~dc1): GraphOut.~rel~E
+OUT:   :-
+OUT:     [~389(~dc1)]
+OUT:     .
+OUT: Rule: 140, Acts: 45, TotalPend: 45, TotalFail: 0
+OUT: ID: 94, Stratum: 0
+OUT: GraphIn.path(u, w): GraphIn.path(GraphIn.V, GraphIn.V)
+OUT:   :-
+OUT:     [~305(u, w, ~dc0, v, ~dc1)]
+OUT:     .
+OUT: Rule: 94, Acts: 36, TotalPend: 36, TotalFail: 0
+OUT: ID: 16, Stratum: 0
+OUT: ~301(~dc0, ~arg1, ~dc1, ~arg1', ~dc2, ~dc3)
+OUT:   :-
+OUT:     ~dc0[GraphIn.~rel~E(GraphIn.E(~arg1', ~dc1)): GraphIn.~rel~E]
+OUT:     ~arg1'[~arg1': GraphIn.V]
+OUT:     :(~arg1', GraphIn.V)
+OUT:     =(~dc0, GraphIn.~rel~E(GraphIn.E(~arg1', ~dc1)))
+OUT:     =(~arg1, ~arg1')
+OUT:     =(~arg1', ~dc3)
+OUT:     =(~dc1, ~dc2)
+OUT:     .
+OUT: Rule: 16, Acts: 19, TotalPend: 13, TotalFail: 6
+OUT: ID: 17, Stratum: 0
+OUT: ~302(~dc0, ~dc1, ~dc2, ~dc3, ~arg2, ~arg2')
+OUT:   :-
+OUT:     ~dc0[GraphIn.~rel~E(GraphIn.E(~dc1, ~arg2')): GraphIn.~rel~E]
+OUT:     ~arg2'[~arg2': GraphIn.V]
+OUT:     :(~arg2', GraphIn.V)
+OUT:     =(~dc0, GraphIn.~rel~E(GraphIn.E(~dc1, ~arg2')))
+OUT:     =(~arg2, ~arg2')
+OUT:     =(~dc2, ~arg2')
+OUT:     =(~dc1, ~dc3)
+OUT:     .
+OUT: Rule: 17, Acts: 19, TotalPend: 12, TotalFail: 7
+OUT: ID: 89, Stratum: 0
+OUT: GraphOut.V(x): GraphOut.V(Integer)
+OUT:   :-
+OUT:     ~dc0[GraphIn.V(x): GraphIn.V]
+OUT:     =(~dc0, GraphIn.V(x))
+OUT:     .
+OUT: Rule: 89, Acts: 10, TotalPend: 10, TotalFail: 0
+OUT: ID: 93, Stratum: 0
+OUT: GraphIn.path(u, w): GraphIn.path(GraphIn.V, GraphIn.V)
+OUT:   :-
+OUT:     ~dc0[GraphIn.E(u, w): GraphIn.E]
+OUT:     =(~dc0, GraphIn.E(u, w))
+OUT:     .
+OUT: Rule: 93, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 109, Stratum: 0
+OUT: ~270(~arg1, ~arg1')
+OUT:   :-
+OUT:     [~301(~dc0, ~arg1, ~dc1, ~arg1', ~dc2, ~dc3)]
+OUT:     .
+OUT: Rule: 109, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 110, Stratum: 1
+OUT: GraphIn.Digraphs.notRelational: GraphIn.Digraphs.notRelational
+OUT:   :-
+OUT:     ~dc0[GraphIn.~rel~E(GraphIn.E(~arg1, ~dc1)): GraphIn.~rel~E]
+OUT:     =(~dc0, GraphIn.~rel~E(GraphIn.E(~arg1, ~dc1)))
+OUT:     :(~arg1, GraphIn.V)
+OUT:     no(~270(~arg1, TRUE))
+OUT:     .
+OUT: Rule: 110, Acts: 9, TotalPend: 0, TotalFail: 9
+OUT: ID: 111, Stratum: 0
+OUT: ~271(~arg2, ~arg2')
+OUT:   :-
+OUT:     [~302(~dc0, ~dc1, ~dc2, ~dc3, ~arg2, ~arg2')]
+OUT:     .
+OUT: Rule: 111, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 112, Stratum: 1
+OUT: GraphIn.Digraphs.notRelational: GraphIn.Digraphs.notRelational
+OUT:   :-
+OUT:     ~dc0[GraphIn.~rel~E(GraphIn.E(~dc1, ~arg2)): GraphIn.~rel~E]
+OUT:     =(~dc0, GraphIn.~rel~E(GraphIn.E(~dc1, ~arg2)))
+OUT:     :(~arg2, GraphIn.V)
+OUT:     no(~271(~arg2, TRUE))
+OUT:     .
+OUT: Rule: 112, Acts: 9, TotalPend: 0, TotalFail: 9
+OUT: ID: 138, Stratum: 0
+OUT: GraphIn.~rel~E(~dc1): GraphIn.~rel~E
+OUT:   :-
+OUT:     [~388(~dc1)]
+OUT:     .
+OUT: Rule: 138, Acts: 9, TotalPend: 9, TotalFail: 0
+OUT: ID: 102, Stratum: 2
+OUT: GraphIn.DAGs.conforms: GraphIn.DAGs.conforms
+OUT:   :-
+OUT:     ~dc0[GraphIn.DAGs.~conforms0: GraphIn.DAGs.~conforms0]
+OUT:     ~dc1[GraphIn.Digraphs.conforms: GraphIn.Digraphs.conforms]
+OUT:     =(GraphIn.DAGs.~conforms0, ~dc0)
+OUT:     =(GraphIn.Digraphs.conforms, ~dc1)
+OUT:     no(~258(TRUE))
+OUT:     no(~259(TRUE))
+OUT:     no(~260(TRUE))
+OUT:     no(~261(TRUE))
+OUT:     no(~262(TRUE))
+OUT:     .
+OUT: Rule: 102, Acts: 2, TotalPend: 1, TotalFail: 1
+OUT: ID: 122, Stratum: 2
+OUT: GraphOut.DAGs.conforms: GraphOut.DAGs.conforms
+OUT:   :-
+OUT:     ~dc0[GraphOut.DAGs.~conforms0: GraphOut.DAGs.~conforms0]
+OUT:     ~dc1[GraphOut.Digraphs.conforms: GraphOut.Digraphs.conforms]
+OUT:     =(GraphOut.DAGs.~conforms0, ~dc0)
+OUT:     =(GraphOut.Digraphs.conforms, ~dc1)
+OUT:     no(~273(TRUE))
+OUT:     no(~274(TRUE))
+OUT:     no(~275(TRUE))
+OUT:     no(~276(TRUE))
+OUT:     no(~277(TRUE))
+OUT:     .
+OUT: Rule: 122, Acts: 2, TotalPend: 2, TotalFail: 0
+OUT: ID: 91, Stratum: 0
+OUT: Complete.requires: Complete.requires
+OUT:   :-
+OUT:     .
+OUT: Rule: 91, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: ID: 92, Stratum: 0
+OUT: Complete.ensures: Complete.ensures
+OUT:   :-
+OUT:     .
+OUT: Rule: 92, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: ID: 96, Stratum: 1
+OUT: GraphIn.DAGs.~conforms0: GraphIn.DAGs.~conforms0
+OUT:   :-
+OUT:     no(~256(TRUE))
+OUT:     .
+OUT: Rule: 96, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: ID: 108, Stratum: 2
+OUT: GraphIn.Digraphs.conforms: GraphIn.Digraphs.conforms
+OUT:   :-
+OUT:     no(~263(TRUE))
+OUT:     no(~264(TRUE))
+OUT:     no(~265(TRUE))
+OUT:     no(~266(TRUE))
+OUT:     no(~267(TRUE))
+OUT:     .
+OUT: Rule: 108, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: ID: 116, Stratum: 1
+OUT: GraphOut.DAGs.~conforms0: GraphOut.DAGs.~conforms0
+OUT:   :-
+OUT:     no(~272(TRUE))
+OUT:     .
+OUT: Rule: 116, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: ID: 128, Stratum: 2
+OUT: GraphOut.Digraphs.conforms: GraphOut.Digraphs.conforms
+OUT:   :-
+OUT:     no(~278(TRUE))
+OUT:     no(~279(TRUE))
+OUT:     no(~280(TRUE))
+OUT:     no(~281(TRUE))
+OUT:     no(~282(TRUE))
+OUT:     .
+OUT: Rule: 128, Acts: 1, TotalPend: 1, TotalFail: 0
+OUT: Listed 30 of 30 activations
+OUT: 
+OUT: []> tul 0
+OUT: Unloaded task 0
+OUT: 
+OUT: []> tul 77
+OUT: No task with ID 77
+OUT: 
+OUT: []> tul *
+OUT: Unloaded 8 tasks
+OUT: 
+OUT: []> ls tasks
+OUT: 
+OUT: All tasks
+OUT: Id | Kind | Status | Result
+OUT: ----|----|----|----
+OUT: 
+OUT: []> x
+OUT: 
+EXIT: 0

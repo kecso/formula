@@ -1,0 +1,1111 @@
+=================================
+         Console output          
+=================================
+OUT: 
+OUT: []> v off
+OUT: verbose off
+OUT: 
+OUT: []> w on
+OUT: wait on
+OUT: 
+OUT: []> ls
+OUT: 
+OUT: Environment variables
+OUT: 
+OUT: Programs in file root
+OUT:  +-- /
+OUT: 
+OUT: Programs in env root
+OUT:  +-- /
+OUT: 
+OUT: All tasks
+OUT: Id | Kind | Status | Result
+OUT: ----|----|----|----
+OUT: 
+OUT: []> ls vars
+OUT: 
+OUT: Environment variables
+OUT: 
+OUT: []> ls progs
+OUT: 
+OUT: Programs in file root
+OUT:  +-- /
+OUT: 
+OUT: Programs in env root
+OUT:  +-- /
+OUT: 
+OUT: []> ls tasks
+OUT: 
+OUT: All tasks
+OUT: Id | Kind | Status | Result
+OUT: ----|----|----|----
+OUT: 
+OUT: []> ls nonsense
+OUT: 
+OUT: []> l tests.4ml
+OUT: (Compiled) tests.4ml
+OUT: 
+OUT: []> l tests.4ml
+OUT: (Failed) tests.4ml
+OUT: tests.4ml (0, 0): A program called tests.4ml is already installed in this environment. You must uninstall it first.
+OUT: 
+OUT: []> l missing.4ml
+OUT: (Failed) missing.4ml
+OUT: missing.4ml (0, 0): File access error - The file missing.4ml does not exist
+OUT: missing.4ml (0, 0): The install operation failed
+OUT: 
+OUT: []> l
+OUT: Loads and compiles a file that is not yet loaded. Use: load filename
+OUT: 
+OUT: []> ls progs
+OUT: 
+OUT: Programs in file root
+OUT:  +-- /
+OUT:   +-- Users
+OUT:    +-- tamas
+OUT:     +-- Work
+OUT:      +-- formula
+OUT:       +-- Tst
+OUT:        +-- Tests
+OUT:         +-- CommandLine
+OUT:          +-- Programs [1 file(s)]
+OUT:          | tests.4ml
+OUT: 
+OUT: Programs in env root
+OUT:  +-- /
+OUT: 
+OUT: []> p tests
+OUT: //// Program tests.4ml
+OUT: domain Digraphs
+OUT: {
+OUT:   V ::= new (lbl: Integer).
+OUT:   E ::= new (src: V, dst: V).
+OUT:   Thing ::= V + E.
+OUT: }
+OUT: 
+OUT: domain DAGs extends Digraphs
+OUT: {
+OUT:   path ::= (V, V).
+OUT: 
+OUT:   path(u, w)
+OUT:     :-
+OUT:       E(u, w);
+OUT:       E(u, v), path(v, w).
+OUT:   conforms no path(u, u).
+OUT: }
+OUT: 
+OUT: domain Trees extends DAGs
+OUT: {
+OUT:   conforms no { w | E(u, w), E(v, w), u != v }.
+OUT: }
+OUT: 
+OUT: domain IsoDAGs extends Left:: DAGs, Right:: DAGs
+OUT: {
+OUT:   Iso ::= bij (left: Left.V => right: Right.V).
+OUT:   conforms no { e | e is Left.E(u, w), Iso(u, u'), Iso(w, w'), no Right.E(u', w') }.
+OUT:   conforms no { e | e is Right.E(u', w'), Iso(u, u'), Iso(w, w'), no Left.E(u, w) }.
+OUT: }
+OUT: 
+OUT: partial model PDAG of DAGs
+OUT: {
+OUT:   requires atleast 5 E.
+OUT:   requires atleast 5 V.
+OUT: 
+OUT: }
+OUT: 
+OUT: model LittleCycle of DAGs
+OUT: {
+OUT:   v1 is V(1),
+OUT:   v2 is V(2),
+OUT:   E(v1, v2),
+OUT:   E(v2, v1).
+OUT: }
+OUT: 
+OUT: model Path10 of DAGs
+OUT: {
+OUT:   v0 is V(0),
+OUT:   v1 is V(1),
+OUT:   v2 is V(2),
+OUT:   v3 is V(3),
+OUT:   v4 is V(4),
+OUT:   v5 is V(5),
+OUT:   v6 is V(6),
+OUT:   v7 is V(7),
+OUT:   v8 is V(8),
+OUT:   v9 is V(9),
+OUT:   E(v0, v1),
+OUT:   E(v1, v2),
+OUT:   E(v2, v3),
+OUT:   E(v3, v4),
+OUT:   E(v4, v5),
+OUT:   E(v5, v6),
+OUT:   E(v6, v7),
+OUT:   E(v7, v8),
+OUT:   E(v8, v9).
+OUT: }
+OUT: 
+OUT: model Pair of IsoDAGs includes Left:: LittleCycle, Right:: LittleCycle
+OUT: {
+OUT:   Iso(Left.v1, Right.v1),
+OUT:   Iso(Left.v2, Right.v2).
+OUT: }
+OUT: 
+OUT: transform Add (id: Integer, GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT: 
+OUT:   GraphOut.V(%id).
+OUT: 
+OUT:   GraphOut.V(x)
+OUT:     :-
+OUT:       GraphIn.V(x).
+OUT: 
+OUT:   GraphOut.E(x, y)
+OUT:     :-
+OUT:       GraphIn.E(x, y).
+OUT: }
+OUT: 
+OUT: transform Del (id: Integer, GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT: 
+OUT:   GraphOut.V(x)
+OUT:     :-
+OUT:       GraphIn.V(x), x != %id.
+OUT: 
+OUT:   GraphOut.E(x, y)
+OUT:     :-
+OUT:       GraphIn.E(x, y), x.lbl != %id, y.lbl != %id.
+OUT: }
+OUT: 
+OUT: transform Complete (GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT: 
+OUT:   GraphOut.V(x)
+OUT:     :-
+OUT:       GraphIn.V(x).
+OUT: 
+OUT:   GraphOut.E(x, y)
+OUT:     :-
+OUT:       GraphIn.path(x, y).
+OUT: }
+OUT: 
+OUT: transform UglyCopy (GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT: 
+OUT:   GraphOut.V(x)
+OUT:     :-
+OUT:       GraphIn.V(x).
+OUT: 
+OUT:   GraphOut.E(x, y)
+OUT:     :-
+OUT:       GraphIn.E(x, y).
+OUT: }
+OUT: 
+OUT: transform PrettyCopy (GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT:   Frame ::= GraphIn.V + GraphIn.E.
+OUT: 
+OUT:   GraphOut._(x)
+OUT:     :-
+OUT:       x is Frame.
+OUT: }
+OUT: 
+OUT: 
+OUT: []> p nosuchprog
+OUT: No file with that name
+OUT: 
+OUT: []> p
+OUT: //// Program tests.4ml
+OUT: domain Digraphs
+OUT: {
+OUT:   V ::= new (lbl: Integer).
+OUT:   E ::= new (src: V, dst: V).
+OUT:   Thing ::= V + E.
+OUT: }
+OUT: 
+OUT: domain DAGs extends Digraphs
+OUT: {
+OUT:   path ::= (V, V).
+OUT: 
+OUT:   path(u, w)
+OUT:     :-
+OUT:       E(u, w);
+OUT:       E(u, v), path(v, w).
+OUT:   conforms no path(u, u).
+OUT: }
+OUT: 
+OUT: domain Trees extends DAGs
+OUT: {
+OUT:   conforms no { w | E(u, w), E(v, w), u != v }.
+OUT: }
+OUT: 
+OUT: domain IsoDAGs extends Left:: DAGs, Right:: DAGs
+OUT: {
+OUT:   Iso ::= bij (left: Left.V => right: Right.V).
+OUT:   conforms no { e | e is Left.E(u, w), Iso(u, u'), Iso(w, w'), no Right.E(u', w') }.
+OUT:   conforms no { e | e is Right.E(u', w'), Iso(u, u'), Iso(w, w'), no Left.E(u, w) }.
+OUT: }
+OUT: 
+OUT: partial model PDAG of DAGs
+OUT: {
+OUT:   requires atleast 5 E.
+OUT:   requires atleast 5 V.
+OUT: 
+OUT: }
+OUT: 
+OUT: model LittleCycle of DAGs
+OUT: {
+OUT:   v1 is V(1),
+OUT:   v2 is V(2),
+OUT:   E(v1, v2),
+OUT:   E(v2, v1).
+OUT: }
+OUT: 
+OUT: model Path10 of DAGs
+OUT: {
+OUT:   v0 is V(0),
+OUT:   v1 is V(1),
+OUT:   v2 is V(2),
+OUT:   v3 is V(3),
+OUT:   v4 is V(4),
+OUT:   v5 is V(5),
+OUT:   v6 is V(6),
+OUT:   v7 is V(7),
+OUT:   v8 is V(8),
+OUT:   v9 is V(9),
+OUT:   E(v0, v1),
+OUT:   E(v1, v2),
+OUT:   E(v2, v3),
+OUT:   E(v3, v4),
+OUT:   E(v4, v5),
+OUT:   E(v5, v6),
+OUT:   E(v6, v7),
+OUT:   E(v7, v8),
+OUT:   E(v8, v9).
+OUT: }
+OUT: 
+OUT: model Pair of IsoDAGs includes Left:: LittleCycle, Right:: LittleCycle
+OUT: {
+OUT:   Iso(Left.v1, Right.v1),
+OUT:   Iso(Left.v2, Right.v2).
+OUT: }
+OUT: 
+OUT: transform Add (id: Integer, GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT: 
+OUT:   GraphOut.V(%id).
+OUT: 
+OUT:   GraphOut.V(x)
+OUT:     :-
+OUT:       GraphIn.V(x).
+OUT: 
+OUT:   GraphOut.E(x, y)
+OUT:     :-
+OUT:       GraphIn.E(x, y).
+OUT: }
+OUT: 
+OUT: transform Del (id: Integer, GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT: 
+OUT:   GraphOut.V(x)
+OUT:     :-
+OUT:       GraphIn.V(x), x != %id.
+OUT: 
+OUT:   GraphOut.E(x, y)
+OUT:     :-
+OUT:       GraphIn.E(x, y), x.lbl != %id, y.lbl != %id.
+OUT: }
+OUT: 
+OUT: transform Complete (GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT: 
+OUT:   GraphOut.V(x)
+OUT:     :-
+OUT:       GraphIn.V(x).
+OUT: 
+OUT:   GraphOut.E(x, y)
+OUT:     :-
+OUT:       GraphIn.path(x, y).
+OUT: }
+OUT: 
+OUT: transform UglyCopy (GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT: 
+OUT:   GraphOut.V(x)
+OUT:     :-
+OUT:       GraphIn.V(x).
+OUT: 
+OUT:   GraphOut.E(x, y)
+OUT:     :-
+OUT:       GraphIn.E(x, y).
+OUT: }
+OUT: 
+OUT: transform PrettyCopy (GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT:   Frame ::= GraphIn.V + GraphIn.E.
+OUT: 
+OUT:   GraphOut._(x)
+OUT:     :-
+OUT:       x is Frame.
+OUT: }
+OUT: 
+OUT: 
+OUT: []> dt DAGs
+OUT: Reduced form
+OUT: domain DAGs extends Digraphs
+OUT: {
+OUT:   path ::= (V, V).
+OUT: 
+OUT:   path(u, w)
+OUT:     :-
+OUT:       E(u, w);
+OUT:       E(u, v), path(v, w).
+OUT:   conforms no path(u, u).
+OUT: }
+OUT: 
+OUT: Symbol table
+OUT:   Space   |     Name      | Arity | Kind
+OUT: ----------|---------------|-------|-------
+OUT:           |    Boolean    |   0   |  unn
+OUT:           |       E       |   2   |  con
+OUT:           |     FALSE     |   0   | ncnst
+OUT:           |    Integer    |   0   |  unn
+OUT:           |    Natural    |   0   |  unn
+OUT:           |  NegInteger   |   0   |  unn
+OUT:           |  PosInteger   |   0   |  unn
+OUT:           |     Real      |   0   |  unn
+OUT:           |    String     |   0   |  unn
+OUT:           |     TRUE      |   0   | ncnst
+OUT:           |     Thing     |   0   |  unn
+OUT:           |       V       |   1   |  con
+OUT:           |     path      |   2   |  con
+OUT:    DAGs   |      Any      |   0   |  unn
+OUT:    DAGs   |   Constant    |   0   |  unn
+OUT:    DAGs   |     Data      |   0   |  unn
+OUT:    DAGs   |   conforms    |   0   | dcnst
+OUT:    DAGs   | notFunctional |   0   | dcnst
+OUT:    DAGs   | notInjective  |   0   | dcnst
+OUT:    DAGs   |  notInvTotal  |   0   | dcnst
+OUT:    DAGs   | notRelational |   0   | dcnst
+OUT:    DAGs   |   notTotal    |   0   | dcnst
+OUT:    DAGs   |  ~conforms0   |   0   | dcnst
+OUT:  Digraphs |      Any      |   0   |  unn
+OUT:  Digraphs |   Constant    |   0   |  unn
+OUT:  Digraphs |     Data      |   0   |  unn
+OUT:  Digraphs |   conforms    |   0   | dcnst
+OUT:  Digraphs | notFunctional |   0   | dcnst
+OUT:  Digraphs | notInjective  |   0   | dcnst
+OUT:  Digraphs |  notInvTotal  |   0   | dcnst
+OUT:  Digraphs | notRelational |   0   | dcnst
+OUT:  Digraphs |   notTotal    |   0   | dcnst
+OUT: 
+OUT: Type constants:  #Boolean #E #E[0] #E[1] #Integer #Natural #NegInteger #PosInteger #Real #String #Thing #V #V[0] #path #path[0] #path[1] DAGs.#Any DAGs.#Constant DAGs.#Data Digraphs.#Any Digraphs.#Constant Digraphs.#Data
+OUT: Symbolic constants:
+OUT: Rationals:
+OUT: Strings:
+OUT: Variables: u v w
+OUT: 
+OUT: []> dt Add
+OUT: Reduced form
+OUT: transform Add (id: Integer, GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT: 
+OUT:   GraphOut.V(%id).
+OUT: 
+OUT:   GraphOut.V(x)
+OUT:     :-
+OUT:       GraphIn.V(x).
+OUT: 
+OUT:   GraphOut.E(x, y)
+OUT:     :-
+OUT:       GraphIn.E(x, y).
+OUT: }
+OUT: 
+OUT: Symbol table
+OUT:        Space       |     Name      | Arity | Kind
+OUT: -------------------|---------------|-------|-------
+OUT:                    |    Boolean    |   0   |  unn
+OUT:                    |     FALSE     |   0   | ncnst
+OUT:                    |    Integer    |   0   |  unn
+OUT:                    |    Natural    |   0   |  unn
+OUT:                    |  NegInteger   |   0   |  unn
+OUT:                    |  PosInteger   |   0   |  unn
+OUT:                    |     Real      |   0   |  unn
+OUT:                    |    String     |   0   |  unn
+OUT:                    |     TRUE      |   0   | ncnst
+OUT:         Add        |   %id~Type    |   0   |  unn
+OUT:         Add        |      Any      |   0   |  unn
+OUT:         Add        |   Constant    |   0   |  unn
+OUT:         Add        |     Data      |   0   |  unn
+OUT:         Add        |    ensures    |   0   | dcnst
+OUT:         Add        |   requires    |   0   | dcnst
+OUT:       GraphIn      |      Any      |   0   |  unn
+OUT:       GraphIn      |    Boolean    |   0   |  unn
+OUT:       GraphIn      |   Constant    |   0   |  unn
+OUT:       GraphIn      |     Data      |   0   |  unn
+OUT:       GraphIn      |       E       |   2   |  con
+OUT:       GraphIn      |    Integer    |   0   |  unn
+OUT:       GraphIn      |    Natural    |   0   |  unn
+OUT:       GraphIn      |  NegInteger   |   0   |  unn
+OUT:       GraphIn      |  PosInteger   |   0   |  unn
+OUT:       GraphIn      |     Real      |   0   |  unn
+OUT:       GraphIn      |    String     |   0   |  unn
+OUT:       GraphIn      |     Thing     |   0   |  unn
+OUT:       GraphIn      |       V       |   1   |  con
+OUT:       GraphIn      |     path      |   2   |  con
+OUT:    GraphIn.DAGs    |      Any      |   0   |  unn
+OUT:    GraphIn.DAGs    |   Constant    |   0   |  unn
+OUT:    GraphIn.DAGs    |     Data      |   0   |  unn
+OUT:    GraphIn.DAGs    |   conforms    |   0   | dcnst
+OUT:    GraphIn.DAGs    | notFunctional |   0   | dcnst
+OUT:    GraphIn.DAGs    | notInjective  |   0   | dcnst
+OUT:    GraphIn.DAGs    |  notInvTotal  |   0   | dcnst
+OUT:    GraphIn.DAGs    | notRelational |   0   | dcnst
+OUT:    GraphIn.DAGs    |   notTotal    |   0   | dcnst
+OUT:    GraphIn.DAGs    |  ~conforms0   |   0   | dcnst
+OUT:  GraphIn.Digraphs  |      Any      |   0   |  unn
+OUT:  GraphIn.Digraphs  |   Constant    |   0   |  unn
+OUT:  GraphIn.Digraphs  |     Data      |   0   |  unn
+OUT:  GraphIn.Digraphs  |   conforms    |   0   | dcnst
+OUT:  GraphIn.Digraphs  | notFunctional |   0   | dcnst
+OUT:  GraphIn.Digraphs  | notInjective  |   0   | dcnst
+OUT:  GraphIn.Digraphs  |  notInvTotal  |   0   | dcnst
+OUT:  GraphIn.Digraphs  | notRelational |   0   | dcnst
+OUT:  GraphIn.Digraphs  |   notTotal    |   0   | dcnst
+OUT:      GraphOut      |      Any      |   0   |  unn
+OUT:      GraphOut      |    Boolean    |   0   |  unn
+OUT:      GraphOut      |   Constant    |   0   |  unn
+OUT:      GraphOut      |     Data      |   0   |  unn
+OUT:      GraphOut      |       E       |   2   |  con
+OUT:      GraphOut      |    Integer    |   0   |  unn
+OUT:      GraphOut      |    Natural    |   0   |  unn
+OUT:      GraphOut      |  NegInteger   |   0   |  unn
+OUT:      GraphOut      |  PosInteger   |   0   |  unn
+OUT:      GraphOut      |     Real      |   0   |  unn
+OUT:      GraphOut      |    String     |   0   |  unn
+OUT:      GraphOut      |     Thing     |   0   |  unn
+OUT:      GraphOut      |       V       |   1   |  con
+OUT:      GraphOut      |     path      |   2   |  con
+OUT:    GraphOut.DAGs   |      Any      |   0   |  unn
+OUT:    GraphOut.DAGs   |   Constant    |   0   |  unn
+OUT:    GraphOut.DAGs   |     Data      |   0   |  unn
+OUT:    GraphOut.DAGs   |   conforms    |   0   | dcnst
+OUT:    GraphOut.DAGs   | notFunctional |   0   | dcnst
+OUT:    GraphOut.DAGs   | notInjective  |   0   | dcnst
+OUT:    GraphOut.DAGs   |  notInvTotal  |   0   | dcnst
+OUT:    GraphOut.DAGs   | notRelational |   0   | dcnst
+OUT:    GraphOut.DAGs   |   notTotal    |   0   | dcnst
+OUT:    GraphOut.DAGs   |  ~conforms0   |   0   | dcnst
+OUT:  GraphOut.Digraphs |      Any      |   0   |  unn
+OUT:  GraphOut.Digraphs |   Constant    |   0   |  unn
+OUT:  GraphOut.Digraphs |     Data      |   0   |  unn
+OUT:  GraphOut.Digraphs |   conforms    |   0   | dcnst
+OUT:  GraphOut.Digraphs | notFunctional |   0   | dcnst
+OUT:  GraphOut.Digraphs | notInjective  |   0   | dcnst
+OUT:  GraphOut.Digraphs |  notInvTotal  |   0   | dcnst
+OUT:  GraphOut.Digraphs | notRelational |   0   | dcnst
+OUT:  GraphOut.Digraphs |   notTotal    |   0   | dcnst
+OUT: 
+OUT: Type constants:  #Boolean #Integer #Natural #NegInteger #PosInteger #Real #String Add.#Any Add.#Constant Add.#Data GraphIn.#Any GraphIn.#Boolean GraphIn.#Constant GraphIn.#Data GraphIn.#E GraphIn.#E[0] GraphIn.#E[1] GraphIn.#Integer GraphIn.#Natural GraphIn.#NegInteger GraphIn.#PosInteger GraphIn.#Real GraphIn.#String GraphIn.#Thing GraphIn.#V GraphIn.#V[0] GraphIn.#path GraphIn.#path[0] GraphIn.#path[1] GraphIn.DAGs.#Any GraphIn.DAGs.#Constant GraphIn.DAGs.#Data GraphIn.Digraphs.#Any GraphIn.Digraphs.#Constant GraphIn.Digraphs.#Data GraphOut.#Any GraphOut.#Boolean GraphOut.#Constant GraphOut.#Data GraphOut.#E GraphOut.#E[0] GraphOut.#E[1] GraphOut.#Integer GraphOut.#Natural GraphOut.#NegInteger GraphOut.#PosInteger GraphOut.#Real GraphOut.#String GraphOut.#Thing GraphOut.#V GraphOut.#V[0] GraphOut.#path GraphOut.#path[0] GraphOut.#path[1] GraphOut.DAGs.#Any GraphOut.DAGs.#Constant GraphOut.DAGs.#Data GraphOut.Digraphs.#Any GraphOut.Digraphs.#Constant GraphOut.Digraphs.#Data
+OUT: Symbolic constants:  Add.%id
+OUT: Rationals:
+OUT: Strings:
+OUT: Variables: u v w x y
+OUT: 
+OUT: []> dt Path10
+OUT: Reduced form
+OUT: model Path10 of DAGs
+OUT: {
+OUT:   v0 is V(0),
+OUT:   v1 is V(1),
+OUT:   v2 is V(2),
+OUT:   v3 is V(3),
+OUT:   v4 is V(4),
+OUT:   v5 is V(5),
+OUT:   v6 is V(6),
+OUT:   v7 is V(7),
+OUT:   v8 is V(8),
+OUT:   v9 is V(9),
+OUT:   E(v0, v1),
+OUT:   E(v1, v2),
+OUT:   E(v2, v3),
+OUT:   E(v3, v4),
+OUT:   E(v4, v5),
+OUT:   E(v5, v6),
+OUT:   E(v6, v7),
+OUT:   E(v7, v8),
+OUT:   E(v8, v9).
+OUT: }
+OUT: 
+OUT: Symbol table
+OUT:   Space   |     Name      | Arity | Kind
+OUT: ----------|---------------|-------|-------
+OUT:           |    Boolean    |   0   |  unn
+OUT:           |       E       |   2   |  con
+OUT:           |     FALSE     |   0   | ncnst
+OUT:           |    Integer    |   0   |  unn
+OUT:           |    Natural    |   0   |  unn
+OUT:           |  NegInteger   |   0   |  unn
+OUT:           |  PosInteger   |   0   |  unn
+OUT:           |     Real      |   0   |  unn
+OUT:           |    String     |   0   |  unn
+OUT:           |     TRUE      |   0   | ncnst
+OUT:           |     Thing     |   0   |  unn
+OUT:           |       V       |   1   |  con
+OUT:           |     path      |   2   |  con
+OUT:    DAGs   |      Any      |   0   |  unn
+OUT:    DAGs   |   Constant    |   0   |  unn
+OUT:    DAGs   |     Data      |   0   |  unn
+OUT:    DAGs   |   conforms    |   0   | dcnst
+OUT:    DAGs   | notFunctional |   0   | dcnst
+OUT:    DAGs   | notInjective  |   0   | dcnst
+OUT:    DAGs   |  notInvTotal  |   0   | dcnst
+OUT:    DAGs   | notRelational |   0   | dcnst
+OUT:    DAGs   |   notTotal    |   0   | dcnst
+OUT:    DAGs   |  ~conforms0   |   0   | dcnst
+OUT:  Digraphs |      Any      |   0   |  unn
+OUT:  Digraphs |   Constant    |   0   |  unn
+OUT:  Digraphs |     Data      |   0   |  unn
+OUT:  Digraphs |   conforms    |   0   | dcnst
+OUT:  Digraphs | notFunctional |   0   | dcnst
+OUT:  Digraphs | notInjective  |   0   | dcnst
+OUT:  Digraphs |  notInvTotal  |   0   | dcnst
+OUT:  Digraphs | notRelational |   0   | dcnst
+OUT:  Digraphs |   notTotal    |   0   | dcnst
+OUT:   Path10  |    ensures    |   0   | dcnst
+OUT:   Path10  |   requires    |   0   | dcnst
+OUT: 
+OUT: Type constants:  #Boolean #E #E[0] #E[1] #Integer #Natural #NegInteger #PosInteger #Real #String #Thing #V #V[0] #path #path[0] #path[1] DAGs.#Any DAGs.#Constant DAGs.#Data Digraphs.#Any Digraphs.#Constant Digraphs.#Data
+OUT: Symbolic constants:  Path10.%v0 Path10.%v1 Path10.%v2 Path10.%v3 Path10.%v4 Path10.%v5 Path10.%v6 Path10.%v7 Path10.%v8 Path10.%v9
+OUT: Rationals: 0 1 2 3 4 5 6 7 8 9
+OUT: Strings:
+OUT: Variables: u v w
+OUT: 
+OUT: []> dt PDAG
+OUT: Reduced form
+OUT: partial model PDAG of DAGs
+OUT: {
+OUT:   requires atleast 5 E.
+OUT:   requires atleast 5 V.
+OUT: 
+OUT: }
+OUT: 
+OUT: Symbol table
+OUT:   Space   |     Name      | Arity | Kind
+OUT: ----------|---------------|-------|-------
+OUT:           |    Boolean    |   0   |  unn
+OUT:           |       E       |   2   |  con
+OUT:           |     FALSE     |   0   | ncnst
+OUT:           |    Integer    |   0   |  unn
+OUT:           |    Natural    |   0   |  unn
+OUT:           |  NegInteger   |   0   |  unn
+OUT:           |  PosInteger   |   0   |  unn
+OUT:           |     Real      |   0   |  unn
+OUT:           |    String     |   0   |  unn
+OUT:           |     TRUE      |   0   | ncnst
+OUT:           |     Thing     |   0   |  unn
+OUT:           |       V       |   1   |  con
+OUT:           |     path      |   2   |  con
+OUT:    DAGs   |      Any      |   0   |  unn
+OUT:    DAGs   |   Constant    |   0   |  unn
+OUT:    DAGs   |     Data      |   0   |  unn
+OUT:    DAGs   |   conforms    |   0   | dcnst
+OUT:    DAGs   | notFunctional |   0   | dcnst
+OUT:    DAGs   | notInjective  |   0   | dcnst
+OUT:    DAGs   |  notInvTotal  |   0   | dcnst
+OUT:    DAGs   | notRelational |   0   | dcnst
+OUT:    DAGs   |   notTotal    |   0   | dcnst
+OUT:    DAGs   |  ~conforms0   |   0   | dcnst
+OUT:  Digraphs |      Any      |   0   |  unn
+OUT:  Digraphs |   Constant    |   0   |  unn
+OUT:  Digraphs |     Data      |   0   |  unn
+OUT:  Digraphs |   conforms    |   0   | dcnst
+OUT:  Digraphs | notFunctional |   0   | dcnst
+OUT:  Digraphs | notInjective  |   0   | dcnst
+OUT:  Digraphs |  notInvTotal  |   0   | dcnst
+OUT:  Digraphs | notRelational |   0   | dcnst
+OUT:  Digraphs |   notTotal    |   0   | dcnst
+OUT:    PDAG   |    ensures    |   0   | dcnst
+OUT:    PDAG   |   requires    |   0   | dcnst
+OUT:    PDAG   |  ~requires0   |   0   | dcnst
+OUT:    PDAG   |  ~requires1   |   0   | dcnst
+OUT: 
+OUT: Type constants:  #Boolean #E #E[0] #E[1] #Integer #Natural #NegInteger #PosInteger #Real #String #Thing #V #V[0] #path #path[0] #path[1] DAGs.#Any DAGs.#Constant DAGs.#Data Digraphs.#Any Digraphs.#Constant Digraphs.#Data
+OUT: Symbolic constants:
+OUT: Rationals:
+OUT: Strings:
+OUT: Variables: u v w
+OUT: 
+OUT: []> dt NoSuchModule
+OUT: No module with that name
+OUT: 
+OUT: []> dt
+OUT: Reduced form
+OUT: transform Add (id: Integer, GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT: 
+OUT:   GraphOut.V(%id).
+OUT: 
+OUT:   GraphOut.V(x)
+OUT:     :-
+OUT:       GraphIn.V(x).
+OUT: 
+OUT:   GraphOut.E(x, y)
+OUT:     :-
+OUT:       GraphIn.E(x, y).
+OUT: }
+OUT: 
+OUT: Symbol table
+OUT:        Space       |     Name      | Arity | Kind
+OUT: -------------------|---------------|-------|-------
+OUT:                    |    Boolean    |   0   |  unn
+OUT:                    |     FALSE     |   0   | ncnst
+OUT:                    |    Integer    |   0   |  unn
+OUT:                    |    Natural    |   0   |  unn
+OUT:                    |  NegInteger   |   0   |  unn
+OUT:                    |  PosInteger   |   0   |  unn
+OUT:                    |     Real      |   0   |  unn
+OUT:                    |    String     |   0   |  unn
+OUT:                    |     TRUE      |   0   | ncnst
+OUT:         Add        |   %id~Type    |   0   |  unn
+OUT:         Add        |      Any      |   0   |  unn
+OUT:         Add        |   Constant    |   0   |  unn
+OUT:         Add        |     Data      |   0   |  unn
+OUT:         Add        |    ensures    |   0   | dcnst
+OUT:         Add        |   requires    |   0   | dcnst
+OUT:       GraphIn      |      Any      |   0   |  unn
+OUT:       GraphIn      |    Boolean    |   0   |  unn
+OUT:       GraphIn      |   Constant    |   0   |  unn
+OUT:       GraphIn      |     Data      |   0   |  unn
+OUT:       GraphIn      |       E       |   2   |  con
+OUT:       GraphIn      |    Integer    |   0   |  unn
+OUT:       GraphIn      |    Natural    |   0   |  unn
+OUT:       GraphIn      |  NegInteger   |   0   |  unn
+OUT:       GraphIn      |  PosInteger   |   0   |  unn
+OUT:       GraphIn      |     Real      |   0   |  unn
+OUT:       GraphIn      |    String     |   0   |  unn
+OUT:       GraphIn      |     Thing     |   0   |  unn
+OUT:       GraphIn      |       V       |   1   |  con
+OUT:       GraphIn      |     path      |   2   |  con
+OUT:    GraphIn.DAGs    |      Any      |   0   |  unn
+OUT:    GraphIn.DAGs    |   Constant    |   0   |  unn
+OUT:    GraphIn.DAGs    |     Data      |   0   |  unn
+OUT:    GraphIn.DAGs    |   conforms    |   0   | dcnst
+OUT:    GraphIn.DAGs    | notFunctional |   0   | dcnst
+OUT:    GraphIn.DAGs    | notInjective  |   0   | dcnst
+OUT:    GraphIn.DAGs    |  notInvTotal  |   0   | dcnst
+OUT:    GraphIn.DAGs    | notRelational |   0   | dcnst
+OUT:    GraphIn.DAGs    |   notTotal    |   0   | dcnst
+OUT:    GraphIn.DAGs    |  ~conforms0   |   0   | dcnst
+OUT:  GraphIn.Digraphs  |      Any      |   0   |  unn
+OUT:  GraphIn.Digraphs  |   Constant    |   0   |  unn
+OUT:  GraphIn.Digraphs  |     Data      |   0   |  unn
+OUT:  GraphIn.Digraphs  |   conforms    |   0   | dcnst
+OUT:  GraphIn.Digraphs  | notFunctional |   0   | dcnst
+OUT:  GraphIn.Digraphs  | notInjective  |   0   | dcnst
+OUT:  GraphIn.Digraphs  |  notInvTotal  |   0   | dcnst
+OUT:  GraphIn.Digraphs  | notRelational |   0   | dcnst
+OUT:  GraphIn.Digraphs  |   notTotal    |   0   | dcnst
+OUT:      GraphOut      |      Any      |   0   |  unn
+OUT:      GraphOut      |    Boolean    |   0   |  unn
+OUT:      GraphOut      |   Constant    |   0   |  unn
+OUT:      GraphOut      |     Data      |   0   |  unn
+OUT:      GraphOut      |       E       |   2   |  con
+OUT:      GraphOut      |    Integer    |   0   |  unn
+OUT:      GraphOut      |    Natural    |   0   |  unn
+OUT:      GraphOut      |  NegInteger   |   0   |  unn
+OUT:      GraphOut      |  PosInteger   |   0   |  unn
+OUT:      GraphOut      |     Real      |   0   |  unn
+OUT:      GraphOut      |    String     |   0   |  unn
+OUT:      GraphOut      |     Thing     |   0   |  unn
+OUT:      GraphOut      |       V       |   1   |  con
+OUT:      GraphOut      |     path      |   2   |  con
+OUT:    GraphOut.DAGs   |      Any      |   0   |  unn
+OUT:    GraphOut.DAGs   |   Constant    |   0   |  unn
+OUT:    GraphOut.DAGs   |     Data      |   0   |  unn
+OUT:    GraphOut.DAGs   |   conforms    |   0   | dcnst
+OUT:    GraphOut.DAGs   | notFunctional |   0   | dcnst
+OUT:    GraphOut.DAGs   | notInjective  |   0   | dcnst
+OUT:    GraphOut.DAGs   |  notInvTotal  |   0   | dcnst
+OUT:    GraphOut.DAGs   | notRelational |   0   | dcnst
+OUT:    GraphOut.DAGs   |   notTotal    |   0   | dcnst
+OUT:    GraphOut.DAGs   |  ~conforms0   |   0   | dcnst
+OUT:  GraphOut.Digraphs |      Any      |   0   |  unn
+OUT:  GraphOut.Digraphs |   Constant    |   0   |  unn
+OUT:  GraphOut.Digraphs |     Data      |   0   |  unn
+OUT:  GraphOut.Digraphs |   conforms    |   0   | dcnst
+OUT:  GraphOut.Digraphs | notFunctional |   0   | dcnst
+OUT:  GraphOut.Digraphs | notInjective  |   0   | dcnst
+OUT:  GraphOut.Digraphs |  notInvTotal  |   0   | dcnst
+OUT:  GraphOut.Digraphs | notRelational |   0   | dcnst
+OUT:  GraphOut.Digraphs |   notTotal    |   0   | dcnst
+OUT: 
+OUT: Type constants:  #Boolean #Integer #Natural #NegInteger #PosInteger #Real #String Add.#Any Add.#Constant Add.#Data GraphIn.#Any GraphIn.#Boolean GraphIn.#Constant GraphIn.#Data GraphIn.#E GraphIn.#E[0] GraphIn.#E[1] GraphIn.#Integer GraphIn.#Natural GraphIn.#NegInteger GraphIn.#PosInteger GraphIn.#Real GraphIn.#String GraphIn.#Thing GraphIn.#V GraphIn.#V[0] GraphIn.#path GraphIn.#path[0] GraphIn.#path[1] GraphIn.DAGs.#Any GraphIn.DAGs.#Constant GraphIn.DAGs.#Data GraphIn.Digraphs.#Any GraphIn.Digraphs.#Constant GraphIn.Digraphs.#Data GraphOut.#Any GraphOut.#Boolean GraphOut.#Constant GraphOut.#Data GraphOut.#E GraphOut.#E[0] GraphOut.#E[1] GraphOut.#Integer GraphOut.#Natural GraphOut.#NegInteger GraphOut.#PosInteger GraphOut.#Real GraphOut.#String GraphOut.#Thing GraphOut.#V GraphOut.#V[0] GraphOut.#path GraphOut.#path[0] GraphOut.#path[1] GraphOut.DAGs.#Any GraphOut.DAGs.#Constant GraphOut.DAGs.#Data GraphOut.Digraphs.#Any GraphOut.Digraphs.#Constant GraphOut.Digraphs.#Data
+OUT: Symbolic constants:  Add.%id
+OUT: Rationals:
+OUT: Strings:
+OUT: Variables: u v w x y
+OUT: 
+OUT: []> typ DAGs
+OUT: + Type environment at (11, 4)
+OUT:   u: V
+OUT:   w: V
+OUT:   ~dc0: E
+OUT:   v: V
+OUT:   ~dc1: path
+OUT:    + Type environment at (11, 18)
+OUT:      u: V
+OUT:      w: V
+OUT:      ~dc0: E
+OUT:    + Type environment at (11, 27)
+OUT:      u: V
+OUT:      w: V
+OUT:      ~dc0: E
+OUT:      v: V
+OUT:      ~dc1: path
+OUT: 
+OUT: []> typ Trees
+OUT: 
+OUT: []> typ IsoDAGs
+OUT: 
+OUT: []> typ Del
+OUT: + Type environment at (86, 4)
+OUT:   x: Integer
+OUT:   ~dc0: GraphIn.V
+OUT:   ~scvar_Del@%id: Integer
+OUT:   ~scfind_Del@%id: ~scValue
+OUT:    + Type environment at (86, 21)
+OUT:      x: Integer
+OUT:      ~dc0: GraphIn.V
+OUT:      ~scvar_Del@%id: Integer
+OUT:      ~scfind_Del@%id: ~scValue
+OUT: + Type environment at (87, 4)
+OUT:   x: GraphIn.V
+OUT:   ~dc0: GraphIn.E
+OUT:   ~scvar_Del@%id: Integer
+OUT:   ~scfind_Del@%id: ~scValue
+OUT:   y: GraphIn.V
+OUT:   ~sv0: Integer
+OUT:   ~sv1: Integer
+OUT:   Coerced arg 1 of (87, 4): GraphIn --> GraphOut
+OUT:   Coerced arg 2 of (87, 4): GraphIn --> GraphOut
+OUT:    + Type environment at (87, 24)
+OUT:      x: GraphIn.V
+OUT:      ~dc0: GraphIn.E
+OUT:      ~scvar_Del@%id: Integer
+OUT:      ~scfind_Del@%id: ~scValue
+OUT:      y: GraphIn.V
+OUT:      ~sv0: Integer
+OUT:      ~sv1: Integer
+OUT: 
+OUT: []> typ NoSuchModule
+OUT: No module with that name
+OUT: 
+OUT: []> typ
+OUT: + Type environment at (78, 4)
+OUT:   ~scvar_Add@%id: Integer
+OUT:   ~scfind_Add@%id: ~scValue
+OUT:    + Type environment at (78, 4)
+OUT:      ~scvar_Add@%id: Integer
+OUT:      ~scfind_Add@%id: ~scValue
+OUT: + Type environment at (79, 4)
+OUT:   ~dc0: GraphIn.V
+OUT:   x: Integer
+OUT:    + Type environment at (79, 21)
+OUT:      ~dc0: GraphIn.V
+OUT:      x: Integer
+OUT: + Type environment at (80, 4)
+OUT:   ~dc0: GraphIn.E
+OUT:   x: GraphIn.V
+OUT:   y: GraphIn.V
+OUT:   Coerced arg 1 of (80, 4): GraphIn --> GraphOut
+OUT:   Coerced arg 2 of (80, 4): GraphIn --> GraphOut
+OUT:    + Type environment at (80, 24)
+OUT:      ~dc0: GraphIn.E
+OUT:      x: GraphIn.V
+OUT:      y: GraphIn.V
+OUT: 
+OUT: []> r Path10
+OUT: model Path10 of DAGs
+OUT: {
+OUT:   v0 is V(0),
+OUT:   v1 is V(1),
+OUT:   v2 is V(2),
+OUT:   v3 is V(3),
+OUT:   v4 is V(4),
+OUT:   v5 is V(5),
+OUT:   v6 is V(6),
+OUT:   v7 is V(7),
+OUT:   v8 is V(8),
+OUT:   v9 is V(9),
+OUT:   E(v0, v1),
+OUT:   E(v1, v2),
+OUT:   E(v2, v3),
+OUT:   E(v3, v4),
+OUT:   E(v4, v5),
+OUT:   E(v5, v6),
+OUT:   E(v6, v7),
+OUT:   E(v7, v8),
+OUT:   E(v8, v9).
+OUT: }
+OUT: 
+OUT: 
+OUT: []> r NoSuchModule
+OUT: No module with that name
+OUT: 
+OUT: []> r
+OUT: transform Add (id: Integer, GraphIn:: DAGs)
+OUT: returns (GraphOut:: DAGs)
+OUT: {
+OUT: 
+OUT:   GraphOut.V(%id).
+OUT: 
+OUT:   GraphOut.V(x)
+OUT:     :-
+OUT:       GraphIn.V(x).
+OUT: 
+OUT:   GraphOut.E(x, y)
+OUT:     :-
+OUT:       GraphIn.E(x, y).
+OUT: }
+OUT: 
+OUT: 
+OUT: []> s v V(1)
+OUT: v = V(1)
+OUT: 
+OUT: []> s e E(%v, V(2))
+OUT: e = E(%v, V(2))
+OUT: 
+OUT: []> s v
+OUT: v = V(1)
+OUT: 
+OUT: []> s bad E(
+OUT: Could not parse term
+OUT: 
+OUT: []> s nosuch
+OUT: The variable 'nosuch' is not defined
+OUT: 
+OUT: []> s
+OUT: Sets a variable. Use: set var term.
+OUT: 
+OUT: []> ls vars
+OUT: 
+OUT: Environment variables
+OUT:  1 e   = E(%v, V(2))
+OUT:  2 v   = V(1)
+OUT: 
+OUT: []> d e
+OUT: Deleted variable 'e'
+OUT: 
+OUT: []> d nosuch
+OUT: The variable 'nosuch' is not defined
+OUT: 
+OUT: []> d
+OUT: Deletes a variable. Use: del var.
+OUT: 
+OUT: []> ls vars
+OUT: 
+OUT: Environment variables
+OUT:  1 v   = V(1)
+OUT: 
+OUT: []> v on
+OUT: verbose on
+OUT: 0.00s.
+OUT: []> v off
+OUT: verbose off
+OUT: 
+OUT: []> v maybe
+OUT: Changes verbosity. Use: verbose (on | off)
+OUT: 
+OUT: []> w off
+OUT: wait off
+OUT: 
+OUT: []> w on
+OUT: wait on
+OUT: 
+OUT: []> w maybe
+OUT: Changes waiting behavior. Use: wait (on | off) to block until task completes
+OUT: 
+OUT: []> wch on
+OUT: watch on
+OUT: 
+OUT: []> wch off
+OUT: watch off
+OUT: 
+OUT: []> wch maybe
+OUT: Use: watch [off | on | prompt] to control watch behavior
+OUT: 
+OUT: []> rl tests
+OUT: (Compiled) tests.4ml
+OUT: 
+OUT: []> ls progs
+OUT: 
+OUT: Programs in file root
+OUT:  +-- /
+OUT:   +-- Users
+OUT:    +-- tamas
+OUT:     +-- Work
+OUT:      +-- formula
+OUT:       +-- Tst
+OUT:        +-- Tests
+OUT:         +-- CommandLine
+OUT:          +-- Programs [1 file(s)]
+OUT:          | tests.4ml
+OUT: 
+OUT: Programs in env root
+OUT:  +-- /
+OUT: 
+OUT: []> rl nosuchprog
+OUT: No file with that name
+OUT: 
+OUT: []> rl *
+OUT: (Compiled) tests.4ml
+OUT: (Failed) missing.4ml
+OUT: missing.4ml (0, 0): File access error - The file missing.4ml does not exist
+OUT: missing.4ml (0, 0): The install operation failed
+OUT: 
+OUT: []> ul nosuchprog
+OUT: No file with that name
+OUT: 
+OUT: []> ul tests
+OUT: (Uninstalled) tests.4ml
+OUT: 
+OUT: []> ls progs
+OUT: 
+OUT: Programs in file root
+OUT:  +-- /
+OUT: 
+OUT: Programs in env root
+OUT:  +-- /
+OUT: 
+OUT: []> ul *
+OUT: (Failed) missing.4ml
+OUT: missing.4ml (0, 0): The file missing.4ml could not be uninstalled because it was not installed.
+OUT: 
+OUT: []> rl
+OUT: No file with that name
+OUT: 
+OUT: []> ch
+OUT: Use collections to bind plugins to names.
+OUT:    modules (members implement AST`1)
+OUT:       A map from names to modules. Use modules.name = "name at place.4ml".
+OUT: 
+OUT:    parsers (members implement IQuoteParser)
+OUT:       A map from names to parsers. Use parsers.name = "parserClass at implementation.dll".
+OUT: 
+OUT:    strategies (members implement ISearchStrategy)
+OUT:       A map from names to search strategies. Use strategies.name = "strategyClass at implementation.dll".
+OUT: 
+OUT: 
+OUT: Use settings to control the behavior of various commands.
+OUT:    compiler_ProductivityCheck (string)
+OUT:       Use compiler_ProductivityCheck = "F[i, j, ...], ..." such that F ::= (T_1, ..., T_n). Checks if rules can produce a value F(..., v_i, ..., v_j, ...) for every v_i : T_i, v_j : T_j.
+OUT: 
+OUT:    defaults (string)
+OUT:       Use defaults = "file.4ml" to inherit all settings at the file scope of file.4ml.
+OUT: 
+OUT:    parse_ActiveParser (string)
+OUT:       Use parse_ActiveParser = "name" to use parsers.name as the active quotation parser.
+OUT: 
+OUT:    parse_ActiveRenderer (string)
+OUT:       Use parse_ActiveRenderer = "name" to use parsers.name as the active quotation render.
+OUT: 
+OUT:    proofs_KeepLineNumbers (string)
+OUT:       Use proofs_KeepLineNumbers = "TRUE" ("FALSE") to so proofs can (not) locate the line numbers of the model facts they require.
+OUT: 
+OUT:    proofs_MaxLocations (numeric)
+OUT:       Use proofs_MaxLocations = n for 1 <= n <= 256 to set the maximum number of locations computed per proof.
+OUT: 
+OUT:    rule_Classes (string)
+OUT:       Use rule_Classes = "class1, ..., classn" to tag a rule with a set of classes.
+OUT: 
+OUT:    rule_Watch (string)
+OUT:       Use rule_Watch = "TRUE" ("FALSE") to (not) generate an event whenever rules fire.
+OUT: 
+OUT:    solver_ActiveStrategy (string)
+OUT:       Use solver_ActiveStrategy = "name" to use strategies.name as the active search strategy.
+OUT: 
+OUT:    solver_IntegerCost (numeric)
+OUT:       Use solver_IntegerCost = n such that 0 <= n <= 2147483647 to increase the cost of encoding symbolic constants as integers.
+OUT: 
+OUT:    solver_NaturalCost (numeric)
+OUT:       Use solver_NaturalCost = n such that 0 <= n <= 2147483647 to increase the cost of encoding symbolic constants as naturals.
+OUT: 
+OUT:    solver_NegIntegerCost (numeric)
+OUT:       Use solver_NegIntegerCost = n such that 0 <= n <= 2147483647 to increase the cost of encoding symbolic constants as negative integers.
+OUT: 
+OUT:    solver_PosIntegerCost (numeric)
+OUT:       Use solver_PosIntegerCost = n such that 0 <= n <= 2147483647 to increase the cost of encoding symbolic constants as positive integers.
+OUT: 
+OUT:    solver_RealCost (numeric)
+OUT:       Use solver_RealCost = n such that 0 <= n <= 2147483647 to increase the cost of encoding symbolic constants as reals.
+OUT: 
+OUT:    solver_RecursionBound (numeric)
+OUT:       Use solver_RecursionBound = n for 1 <= n <= 2147483647 to set the maximum recursion depth for symbolic rules.
+OUT: 
+OUT:    solver_StringCost (numeric)
+OUT:       Use solver_StringCost = n such that 0 <= n <= 2147483647 to increase the cost of encoding symbolic constants as strings.
+OUT: 
+OUT: 
+OUT: strategies interface Microsoft.Formula.Solver.OATStrategy (Core.dll)
+OUT:    One-at-a-time (OAT) strategy: Increment each DOF independently, solve, and then raise all DOFs by one, and repeat.
+OUT: 
+OUT:    Limit (numeric)
+OUT:       The maximum number of DOFs that will be added to any constructor
+OUT: 
+OUT:    SolsPerInc (numeric)
+OUT:       The maximum number of solutions to enumerate per DOF configuration
+OUT: 
+OUT:    DOFs (string)
+OUT:       A comma-separated list of type names indicating DOFs. Only new-kind constructors are used. If not specified, every new-kind constructor is a DOF.
+OUT: 
+OUT: 
+OUT: 
+OUT: []> h
+OUT: apply (ap)             - Start an apply task. Use: apply transformstep
+OUT: confhelp (ch)          - Provides help about module configurations and settings
+OUT: core (cr)              - Prints reduced rule set for domains / transforms. Use: core module_name
+OUT: del (d)                - Deletes a variable. Use: del var.
+OUT: det (dt)               - Prints details about the compiled module with the given name. Use: det modname
+OUT: downgrade (dg)         - Attempts to downgrade a (partial) model to Formula V1. Use: downgrade module_name
+OUT: exit (x)               - Exits the interface loop.
+OUT: extract (ex)           - Extract and install a result. Use: extract (app_id | solv_id n) output_name [render_class render_dll]
+OUT: generate (gn)          - Generate C# data model. Use: generate modname
+OUT: help (h)               - Prints this message.
+OUT: interactive (int)      - use: interactive [on | off], will stop interactive prompting (useful for automated tests)
+OUT: list (ls)              - Lists environment objects. Use: ls [vars | progs | tasks]
+OUT: load (l)               - Loads and compiles a file that is not yet loaded. Use: load filename
+OUT: print (p)              - Prints the installed program with the given name. Use: print progname
+OUT: proof (pr)             - Enumerate proofs that a ground term is derivable under a model/apply. Use: proof task_id [term]
+OUT: query (qr)             - Start a query task. Use: query model goals
+OUT: reload (rl)            - Reloads an installed program and all dependent programs. Use: reload [prog | *]
+OUT: render (r)             - Tries to render the module. Use: render modname
+OUT: save (sv)              - Saves the module modname into file.
+OUT: set (s)                - Sets a variable. Use: set var term.
+OUT: solve (sl)             - Start a solve task. Use: solve partial_model max_sols goals
+OUT: stats (st)             - Prints task statistics. Use: stats task_id [top_k_rule]
+OUT: truth (tr)             - Test if a ground term is derivable under a model/apply. Use: truth task_id [term]
+OUT: tunload (tul)          - Unloads a task. Use: tunload [id | *]
+OUT: types (typ)            - Prints inferred variable types. Use: types modname
+OUT: unload (ul)            - Unloads an installed program and all dependent programs. Use: unload [prog | *]
+OUT: verbose (v)            - Changes verbosity. Use: verbose (on | off)
+OUT: wait (w)               - Changes waiting behavior. Use: wait (on | off) to block until task completes
+OUT: watch (wch)            - Use: watch [off | on | prompt] to control watch behavior
+OUT: 
+OUT: []> nosuchcommand
+OUT: Unknown command 'nosuchcommand'
+OUT: 
+OUT: []> x
+OUT: 
+EXIT: 0

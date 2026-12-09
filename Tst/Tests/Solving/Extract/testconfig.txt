@@ -1,0 +1,6 @@
+arg: -v: off -w: on -l: "tests.4ml"
+arg: -sl: "pm 1 Money.conforms" -ls: tasks -ex: "0 0 solution" -dt: solution -qr: "solution Money.conforms" -ls: tasks
+arg: -ex: "0 x other" -ex: "5 0 other" -sl: "nomodel 1 Money.conforms" -sl: "pm x Money.conforms" -sl: "pm 1 NoGoal"
+arg: -x
+acc: .\
+dsc: Solves a partial model and extracts the solution as a model
